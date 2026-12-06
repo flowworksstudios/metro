@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ZIP codes, ranked · The Asking Price</title>
+<style>
+  .ap { --navy:#0e1626; --page:#fbf9f5; --ink:#1b2233; --muted:#6b7487; --rule:#e7dfcf; --red:#b8432a; --green:#2f6b4f;
+        --sans: Helvetica, Arial, sans-serif; --serif: Georgia, "Times New Roman", serif;
+        background:var(--page); color:var(--ink); font-family:var(--sans); min-height:100vh; margin:0; -webkit-text-size-adjust:100%; }
+  .ap * { box-sizing:border-box; }
+  .ap a { color:var(--navy); }
+  .ap .wrap { max-width:560px; margin:0 auto; padding:0 18px 40px; }
+  .ap .mast { display:flex; align-items:center; gap:10px; padding:16px 0 12px; border-bottom:2px solid var(--navy); }
+  .ap .mast img { width:32px; height:32px; border-radius:6px; display:block; }
+  .ap .mast b { font-size:17px; color:var(--navy); }
+  .ap .mast a { margin-left:auto; font-size:13px; color:var(--muted); text-decoration:none; }
+  .ap h1 { font:700 25px/1.2 var(--sans); color:var(--navy); margin:20px 0 6px; }
+  .ap .sub { font:15px/1.5 var(--serif); color:var(--muted); margin:0 0 14px; }
+  .ap .pick { display:flex; gap:8px; align-items:center; margin:0 0 10px; }
+  .ap .pick label { font:700 12px var(--sans); letter-spacing:1.2px; text-transform:uppercase; color:var(--muted); }
+  .ap select, .ap input[type=search] { width:100%; height:48px; font:16px var(--sans); color:var(--ink); padding:0 12px; border:2px solid var(--navy);
+        border-radius:8px; background:#fff; outline:none; -webkit-appearance:none; appearance:none; }
+  .ap select { background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230e1626' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center; padding-right:36px; }
+  .ap .card { background:#fff; border:1px solid var(--rule); border-radius:10px; padding:16px; margin:16px 0 0; }
+  .ap .card[hidden], .ap [hidden] { display:none; }
+  .ap .lab { font:700 12px var(--sans); letter-spacing:1.2px; text-transform:uppercase; color:var(--muted); margin:0 0 6px; }
+  .ap .two { display:grid; grid-template-columns:1fr; gap:14px; }
+  .ap .two > div { min-width:0; }
+  @media (min-width:520px) { .ap .two { grid-template-columns:1fr 1fr; } }
+  .ap .two .lab.down { color:var(--red); } .ap .two .lab.up { color:var(--green); }
+  .ap .mini { font-size:14px; padding:5px 0; border-top:1px solid var(--rule); display:flex; justify-content:space-between; gap:6px; }
+  .ap .mini:first-of-type { border-top:0; }
+  .ap .mini span { color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .ap .mini b.down { color:var(--red); } .ap .mini b.up { color:var(--green); }
+  .ap .line { font:16px/1.55 var(--serif); margin:12px 0 0; }
+  .ap .find { margin:18px 0 8px; }
+  .ap table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--rule); border-radius:10px; overflow:hidden; font-size:14px; }
+  .ap th { font:700 11px var(--sans); letter-spacing:1px; text-transform:uppercase; color:var(--muted); text-align:left; padding:10px 8px; background:#f6f2ea; }
+  .ap td { padding:10px 8px; border-top:1px solid var(--rule); vertical-align:top; }
+  .ap td.rk { color:var(--muted); width:34px; font-size:12px; padding-top:12px; }
+  .ap td.z b { display:block; font-size:15px; color:var(--navy); }
+  .ap td.z span { color:var(--muted); font-size:13px; }
+  .ap td.n, .ap th.n { text-align:right; white-space:nowrap; }
+  .ap td.n small { display:block; color:var(--muted); font-size:12px; }
+  .ap .chg { font-weight:700; } .ap .chg.down { color:var(--red); } .ap .chg.up { color:var(--green); } .ap .chg.flat { color:var(--navy); }
+  .ap tr.hit td { background:#fff4c2; }
+  .ap .none { color:var(--muted); font-size:14px; padding:12px 0; }
+  .ap .more { display:block; width:100%; min-height:44px; margin:10px 0 0; font:700 15px var(--sans); color:var(--navy); background:#fff; border:1px solid var(--rule); border-radius:8px; cursor:pointer; }
+  .ap .note { font:12px/1.5 var(--sans); color:var(--muted); margin:10px 0 0; }
+  .ap .ask { background:var(--navy); color:#fff; border-radius:10px; padding:18px; margin:22px 0 0; }
+  .ap .ask h3 { font:700 19px/1.3 var(--sans); margin:0 0 4px; }
+  .ap .ask p { font:14px/1.5 var(--serif); color:#cfd5e1; margin:0 0 12px; }
+  .ap .ask .fine { font:12px var(--sans); color:#9aa3b5; margin:8px 0 0; }
+  .ap .ask iframe.beehiiv-embed { width:100% !important; max-width:100%; }
+  .ap details { margin:18px 0 0; border-top:1px solid var(--rule); padding:12px 0 0; }
+  .ap summary { font:700 15px var(--sans); color:var(--navy); cursor:pointer; min-height:32px; }
+  .ap .method { font:14px/1.6 var(--serif); }
+  .ap .foot { margin:22px 0 0; padding:14px 0 0; border-top:1px solid var(--rule); font:12px/1.6 var(--sans); color:var(--muted); }
+  .ap .foot a { color:var(--muted); }
+  @media (min-width:600px) { .ap h1 { font-size:30px; } }
+</style>
+</head>
+<body style="margin:0">
+<div class="ap">
+<div class="wrap">
+  <div class="mast"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAIAAABt+uBvAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAARGVYSWZNTQAqAAAACAABh2kABAAAAAEAAAAaAAAAAAADoAEAAwAAAAEAAQAAoAIABAAAAAEAAABgoAMABAAAAAEAAABgAAAAAKkzX04AAAHLaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8eDp4bXBtZXRhIHhtbG5zOng9ImFkb2JlOm5zOm1ldGEvIiB4OnhtcHRrPSJYTVAgQ29yZSA2LjAuMCI+CiAgIDxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+CiAgICAgIDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiCiAgICAgICAgICAgIHhtbG5zOmV4aWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vZXhpZi8xLjAvIj4KICAgICAgICAgPGV4aWY6Q29sb3JTcGFjZT4xPC9leGlmOkNvbG9yU3BhY2U+CiAgICAgICAgIDxleGlmOlBpeGVsWERpbWVuc2lvbj4xNjA8L2V4aWY6UGl4ZWxYRGltZW5zaW9uPgogICAgICAgICA8ZXhpZjpQaXhlbFlEaW1lbnNpb24+MTYwPC9leGlmOlBpeGVsWURpbWVuc2lvbj4KICAgICAgPC9yZGY6RGVzY3JpcHRpb24+CiAgIDwvcmRmOlJERj4KPC94OnhtcG1ldGE+ChCDFVAAACwASURBVHgBlZ1bj11bdtf3te5Vdrns8qVsH59z+kK6SbpzgXQIIdcOrbSUNGmFd1545olPgIRA4oWvgITEOxKRCAiRKAlSEkRQJyHdfU5fzv3Yx5eyy67atffm9/uPudYuuw8IpqvWmnPMcfmPMceca6611y4Pv/STf284GA2Gw8Fy6XGw9Hc5XA6HQ06QB1V6BppLeQf8DBfwR1b2MI6Gw/FwsJCJ43IE32A4XyxgmAyH9C5UmyPiyyWc8PJvPBryAxSkLNFPx8huBEVCr1ZsK0aBj38g4bgoBDLKL1tK4IpDUl/sTTsVGNOjmMgL12A4CYzmfEARlnAGYsIlS2MrAxU8MMVVaAaSIm4r88iqRqiiGGvfLgmjESciFfEBWIrOmYAZcWgDRVBsQYUSyssa4VSsRom6GdIRv3IVY4gBVs7DG/nSBJeixa4RSvjKhNUQJ54qJmWTVsNRWCJY1U5z+pt8dY8wLTANUVGlHeLR7aoFDFX9tpMa9aRGAMJGZKX1/YrY5FgKI9WqCEWPvUrI2nHpnrwlW8emNQOjcYAVV9QU5s50zKV3ov0FA2ZyJ0kFE0+LKZZjSoNVqqcpwS7A1JxQyF8+wSteCearo2AqWKDhXc21MDWNdgjbQi9xp5dplZBLFhpM/rMlXU8TmEZUX3kri9Gz187S250VVEtpakYVkRKJnCZKD8dFr55C47DEMFqkt3Bk2Kg31lIfQzEvnOBtFsqgMxCBwcKQFAL9j5IQAmqeuUYEZOlWq3GWpFojGUWlYE5wR8xSGlELPG04BGqViRJedMUSbfmDLr0dR7kWdhllKL2SlhOUVDNKsyBKCK1TtuKHXo2eFFu0osdzQYQMrgYpPHGtANhubGUinHFQPZRaYrNOSZknEzCdCOuwwVyoBJMcoa/W75Vue2GOSg5U4OXUjHf0HznLGOJwwBqUlREZhk5x/Sod0MorCMXfxmhlsoyqK+EoRlJAH6S6itfZo6XQ2d1xNUqSCyG6sOucVLyWMGDMmGsg1ZALOZoW2Ikso6rHlOFwzvJvNJu4PQZRPBQByKmeXE4kWLTVTrL3hOXQDErTIxq8NCNLVZUart6mnVaZoWKJdA6l0/nRyUAObvlCs9KKKDqV1iR3Iaaq5erOUe6akoQAx5YLHTKSxZk1Ah2LOeB1ACbmJkrOnSMtRi0KDkQ3fpq1ELEQFRdsS1VrRj9+dnDDUo53XmE6HlRXHQ2cpetIm4ZBXhUdTUtv/GlinXT1deGT6m/PFqwgbx1NfWcAqhTd8fJHBA2rmWUHDSNl0y61QvSk0YSjgQ+5qysooZRTZ+9muxyhq64zKlGTxmM3a0IBR9TeOtmfdg41oILscDRmFalH5iJpM64pqEAjW0tAVpwlVbpllpuCQIbdSUjdPWeotc1irmmQnWfETZFiWM2sACJSSEWlB2hNIHaYSqxBo9gRMRxV4k+PuYJkDxzGvrlariQewdrsrNT0IjEsEiHEn15PF5B0CqIgd8a7IJZwUBenfvRETRqlmE6gjD4UfmjiNcsWuUCMLqinL//KVl/P/KLlQrNoWw3kSlIZSkJgNcYKUTtWV8w7nWSI1SYSgapHkaCjkpb+lPqmK6fmZZEa/FV/M9EEpSdduvZF4WaG0PTiOAg/0ZG/6tUH2agJtOdGPjHtYx3fJvY7FCKJHiQSpl4wnkWjhtQht+qoVGGDA11r6e2OwlJ1GBGhs/o7Oc+dKjVcpHd1FYSvGdQypfS2Rk8RVdGiFjqXvDaQOMjKzT+Y3JFFD2cypTA63GmWyfR7FbNCR4+vibbYqjGZGX5Z/QezRwU7cE0PzaZpBb4XpQKaVUdkcSAKq/EjR4ULElBisnRA7/SWjC0QvVpqia7gszDV0t1BUGauWHOaZtXIBTauqBs12582eoFAv1oMS4XAY63DetoFw3q0h9dqlVCpNumXPFC1Ysmw1oidV4XTLoSa7Lr/z+cVywV9WsKUfX0/FfVGaSOKuLyKRRbp/FMmSUR/KVHsYokeaS+ngEwxG/0tXpDEoqUELhlX6iqQMnTBjRH4RyNGqww0u1GpFtu9qw1w42knnOk0X6h2viDSnBF/RiVyKK4uLdiVY6nME4RRTTGxdnAbmAIFf/o69fJJKW1hbdGJ9ljvLGPQeVgmzQ+qrAc8kui0dWc6UOUlo6wmtrJ3mNTbQ0ccFBSBVEXh8CeKVZMjPJGtVlEu9PcapEVXjqUMGvjr7rokV1pWNSOS3t5RWoqWuq6zZon4/LHEYBoRp93pKShdmvamlOwaVuq3sHb01Tl0zfDToJSIjY7Q9L2ktuFQU7PSd0f7xZZ6vIpBw5ShMKIQpBUxMqsDRBzTf2eE8pSo7L3LiispGpJf5UOxeZOFkrp1SCUKmlEuLqUPGLVl5YStHBSkFE4qqOVfA5EuOo0YdyJ6kRKrnU77oKbTqpXGcJEbkgrCO6h7MbtLOGKxAlfsRbTXFFpGH37PnaIGKYwib6YzyZotaIU74Gz1wkqIazTYWN+g5/T0rMPT1q9q0kWJU22qpl7kuNVVyyHtlU3bra9X1VeqQzjUDBw9igGqnm80yZwa1iikjkj9FE80eCj5CqsMfaEvUFaj2GNsQVRToVYRBX4tLReT0ejqlSuv3bm7v7/valWd9IhBRn85+FOUUCOcblGEp1Xc7oTxAnupaYKeuiJP0opKE+M2+PD6ax3cjrGh6Zv0d6OwosVsOJNP0bFCUQJKdZKcrZr/Res6epXL+dnaZHj76M6tozvbW1unL06fP3++UhBbWCjVMVUYUAetaY0J24Wl4WCwpLQ4p9EUF72Joy8YLxjleVArzVjCewF7q7beDt8FBgXSWyyFC0qXQK4qKchQ5SegSeKsRmLJwrE45yo/ZuM7n13Zv7y7t3s+n5/Pzx89ehyh5jD1ZsFaqUJnNx/0z4kPU8w1nJGxHs5WEUqUFB25iEgMB9qtjq9/SgbZ86klXve9Qm0DJ1gk+q5e+iWKuFMEKh4bKFks5uPBYmt9ujldG4/G+wfXLu9fGY+ZcKPTM/LoReLa62yVBHpFjOIal7ienpYaLRDSY9dQvQwWMIHUh79TPL726QF6VUHHX6pNmnBk+DWbX0n8tnYqNC/+OOZCLC45CNpiNDjfXJturq9NJ+P5+Wx3/8rVa4dra+sbGxtrk+nZ2YtnJyfNgViqQNcxVurQOSlP+xEXxdPKZEjtEAeSPCGgE27Y45+kmmJNuPnddNUgN0XdqUtrh0YtK9PUbISsBhs/WoKAyVVTDB6iM1+fTjbWp+PxmHul+Wz26MH9k6OT0Wh86dLlyYSnFO4h7z/4JLKl2UmEco8SmktGPh52dsMkX4PV0VfnFojO88Kv6qp1AeoEqqdrdbNcCBpppSoGxxiQMhUKoK1yo+NXtKs3Jb1vCM95zExkNkydCZzcWI+nbO/dfHAB4hnq7u7unTt3yDKWpIePHgVFB6DwaNbPh4RSPW3+0shaHXjF0AIZUBXipuOCdwU3Qnb2i3TFvvit62zHZTCae6tAdRFqIuknWOGtIaMHJaKuvMuHpm0OShySO5PxxnRK8qglRrd296cb29PpZGdn9/79B3xct7Ozc+PGzRcvXsxmZ8fHz1q6RMCDcdF9nW+lKGViRaVTTsgFKsyd7IpNXSK2QHWRLqZQONjVGVuJNU87pv4MR68rC24n0p01UkytYggRGi7na0RnfW2NSeTH0Tg+3Ll0sHfl2t6lvePjp2vr0+3t7dPZ2Xg0mhCwMZ/4D0+en8xms8Sog6Ahf18uGWBJFU9HKGFMiEAQL+tKquF4YRKUJnqteKpFuleu3MvlR22/3I+pCyxlobS86kaoiQ6mz7lcsSqvT6ayDb2Vv3X3zUtXr+/s7lJnB/Ts2dO16XRzc/PF6RmUtXXW7HWC9fzk5PTs7ILNHs+n0LqRlidB8dwJ9BUICQ7PHvmQGYe4i6IzwmwU736aQEfz/CmG+271RFnHtWLuwElpYazOxXw6Hm5trBOf+sAbhsOje9du3NrY3Nrb23vx6OPjTx5MN7fn8/nO9ubuzvbTp89YrTc2mY5rBPTk+fOzs9MeQ1dBe+B07f/3c3AVuIxX4oU4+Ta+dtgH6ILClwxF8iUXlS3ufjq/lC9GSwY+7CNlXupaLtguE52NtbWxi6vjenD99q27r6+trW1tbX7pi5/fGw+P798frW/wZgP5QhJtbW6SNVzmqMOGwqdPj2ez84xKj7VBCrCXFiaxl/v63MO5KNh1d17V2QAdfkqAylI3IV+WKfMtPi15grPFpGVmCb18ZN1ZEJXt9fX16ZSrOPtDJPcPb10/ustaxIrzla/85E99+QsHN25sbe08ffDg2YsX54vlyckJ69HO9vYHH7y/tbVtjKZrQHx28uzV9eiCPdYcg6IrnONRmi6UBqx8vCAQJ8JtX/UTgj6DXhKoRotqH/wf1RaOjs2E8be1i7tvAGvOupOZtcZnt7SZX1euHx3eukvEWHr+zs/99N/+mb+J6ena2t7+ZbLr+IOPHp48g4/7snWn5OThw4c7O3uVRyyxz54+/b/E6CJe62DhR+8vYuvbIKLLPnIsDdkqQPRcLL2CCK8C1OiNNS0OvbCEFXNxdSJEZzTcZGatr7HiCmAw2L9269rNO5cuXWLW/OzP/uQv/PxPgwwFo/FoMhnv7O3yqOHJhx9+/PDhdGPj9MUZKXb/4/fX17cIKOtRN9eens1mDVJ/Yph6FxOQHiQsHc5XaZ8aOAJ0p1dblXYldO3weSNqRP1KKeWQu57Oas+36mN7PB0OXHfW133MhuxyeeX6rVt33lhjtkzXvvKVn/6lX/gZjMznC36IIFrYHu3sX1obTZ4/fPjx48es3+++8858PvvsZz//7OQ5q/X6JnciG4B7+koerRzvk0InemR9pcNcXSvAxVCrbpti6sxKZnTcwuVW2+lSSjhiLIpyUEVVlMq6J8sr8ytMRmexua47XKRRT7y2L1+7cef17e0tovDjP/Fjv/orP8c2J6aDw7FxW03v9qXd8WD04vjpRw8e/PCd7+1dunJ0+4iYvnhxyt5oY8M1m/f2iNH5+XkGMuFxRCs6WXAatlfD1Dzo3NSpC6WyYnz12t1oc0kDYvZOOtE4He/qXy1spTcR6vgqx+zoOiOPtslwTnS2NjbZ6sGNM5cPblw/ure1uUWmfOknvvC1r/5dFm03IClNE1HXMHcdk6293eX54tnjxz94793rN4942Lizs03ynJ7O6HV3tLYO4uPj44qRYQBF4lM6+6N0S7pbJYTu8IogAPopVkFpoYly1wmCW0pr09klScKXT/HU3KIEZ10uklSyLPIQY43osKagjgm0tXfl9mtvsr6w1Hz5y1/8+td+kbX3/JwP77qScaKROyyzCrXrm5sM4A/efotnIITkxfMzpNgTnJ3NyDLyiPTk3Zfj4yc8RAJz8CUNdQBlIcSdl0ewBayz3Z/hb13ja9eOqAuExG6u2k2/LKYfxV7Pkq2kq3oi08IIvakgOlzUecSzs7nF/oUrOiwb23tsl7m3YmA+/7k3fvPrv7y5uc6io+nyo5M2lRmTOY/fXZhYvU5On8+ePL2xvvHeg082t7dePD8lj1it2R+x4aZCHhHoJ8fHLGMFPyDRrTsNMpWg1hcLjfhVreKFuuIZjq9evZneykiU2emvQ+cJBfy4bFpYZtpklOpTQZuUHCIdiREPwFhlt7Ym3kz4Sha5c3CDa9ZllL355mvf+M1f3d3dwqWEQg2xszox6UTDS2Pzxc7O1v2PP7735us3r159/sGHHz55Qv68eP48S9D6+YynkSPSiM0Us+zJkye+lhpADVe0V/1TyK1X+61X36osWYOOdLJp0lmZYOgyFVImm6uCfC0gYSKqFZ5EK4lYqpaba5MdEbMhHJEJa5t7147u7fF8Z7r2mc/c+8Zv/drlS7u1FVZrTBaoxIvkMT6AyBu4S2bQxx/fv3P3zv7h4fZ4cvrhRx88OWaJPjl5wb0Iu8fTsxlLEQ/YSKSzs7Pjp8fmrGDVqvoqqpTctT2nHd5XOsI0Prh2tJLv5fA1dbrqpxShIXQTtSZ6N7fobxLkDg/Adre3GU9u+/BwbWv32tFrzCwu6ffu3fntb3z18qUdhr1ha0Y1iYqWsdGGcuLEEcG/+NZf3Llzm4f5G3u709n5s/c/eO/JE9Ymonzp0h77ch6GsEKxQyJnuVN7enzsuhl1xIS4B6Hjl4BxLsDVbuAlUpUp9OVifHj1CCE0lMN2UmuJIa+a+vXY9koa1trylS24mUobPMrZ2uQarKnFYmP30uHte+wGwX3vtbvf/K1f39/fy6qsmRIsnXXEEZXymW8+maxt0Wgy/qtvfeu11+5ubW/z6GP76sHGbPbkh+/eP3tBSj599uz69ausa6enXPtZs0mjNW5Enh0f6xieGp2+VJ0jn6/0dJBQ19ecaGb1cCd91QwyRIlFqSle6hWMOlYzzI1ezIYpltjmZGZxz53npMslT7+u336dKcAD+DffeO23f+urV65cZswzf4xOFxSBJi5+YAtGBhweosPvZHOD96M/fv+Dg5s3eFTkDd36+vaV/b3l4Oz9D+6fzxaDEWvzrVs3iDtSRIeNNpezB5884EaEMQvy5n+8hNISwuRI+EQAsTsKziBxN3/Vq1hXqHUZkugophuR626EYyoHO9v6DcvGdMy6w+YYbuxyzbp5500uLtxb3b17+7e/8esHB/sgtrczQoUSNJqgaNH4sJ1csuLOmTVPn43+5b9+6/f+cLq3e+P2rQHxYp/NzvPK/sbs/AkxIgqjMfe0h9euzc74d04eEamPPvzg5IQnkOUfZzHrikGJmdZlfVUSL3jkrgwKs6jyW3T5G+52gjnKOSRSuKBzUYwoGx2jMzU6PGOfrG/dfv3zrAiMNmP7zW/8/WtXr+AwvX5hJWKGJmjAqaaoDwwPOHpyfDL5829d+uf/6vT3/ssffe/9S7//R2988uD8V38JRtjXuNE4uLL+/OzBe+8+OH3OpHz67OTo6AYLH7LssD/55MGDBx+rFwGdRMjRJr6x79CmkjVGR0RTyuVOlo0PDm5FtGGVraA2WZpBb0cZUWeCFlXd8PPcfWtjg3yGura1c3Tvc+sbWwjfvn3Eqnzr5uEs0SEieUgW+5WSAEmYSisKaFL4qOf8T//81j/7F5O331rs7f63v/G5zw8Xt771rcWXfnz4mTcGahu63lza2zyfP/zoo0enZzzYJ0ZXrx6QeSxhrIA/fOeHzDWxN3cAXmMizqqWX5lrxRT/UiUStQ8qn6Gt0sdwd2oTGVtKhY5kukOMBW6u66I+Xlu/+9kv8NEWs+no6OY//J3fuHN0g7oI4nziHVNRmE1S6VE7V/f8LJ48PB7/wR9f+dM/WXCTsr3z2X/6T248uD/5q78cPHwy/LVfImPxFRBc7HlWtLlYPrz/4PHpC2S55zg8PKCTXfd7773Lo7VYrEEtQwmT4cHfrCDtXBejCgJHALMPSgaFVWEwIohhKYpx7BRJUYxiTyrxWQLPIDam3HuPD27cvXl0ez47v37z+u9882t379zkhsAnvQjAHak0rBG0vl497g69+i2fPny8/vt/ePl7by0n49HpyfZ//YPpe+8SrMHbby8PDgY/9aUBNyhe6oZrW5s8bducLx4/fPgJz48GAz4CuXnz+nR949HDT4iR2VTFaAS4YGI/rfhIl2dHiSRmF0aDN62vHriTlloidoMw0h4sGW4apTUq+5bUJdcvLu2E6Oqt1/YPDrmK7V+5/M1/8Ov37t7iOY52YNN2aYgmDRGfHGMFPUTHSRqgxx99sv2f/vPuRx8YsMloeD6rSy+vxiyPjoa/8ovc2gWliqYb6yNu7s/nz548eXx6xiWfK+C1g30+EPnud799ng9C0BrXyreYjG9i08eKkvUKjZ2kN6cLhd5KklSoCqGKgl1JPTESvbwDNmkHN+/ysTpXkK2trW/85lfvvXbL3FnkZqLZ7RRwjmaFrdSvHxxSb9pPT9eePDZ+rP+wTPPZGfx8rHibK2+SL/OTPQRr0bWjm7c/95kv3Lt3MB6enb54cvz0ez945/D64ZtvfpYrWvM5qnO4gKTzUtsEsSKQBkz9B4crKbps8Hsx/avuMf3Frj+aZmt2cHhr/+p1tO/sbn/9N37ljddvn52d02c+RFszYB6ZJJVWplAzph45NZAnTDxmPXnqlwl4OkXC803Y6WjALmE6Hd66gVIXe/CMBzyNG04HWztb1+/d4YMQMu0//PEfY4R5cnLy/Me++MW3vvttJp1GVd+A1KiUxQt1CXoYNqwSoF5A6QjkIFfFCLa4UZTGE87GvpxMx7uX9/M4dfzh++/sX9p0tuQuIboIU/uoqYuC5E5f01JRAxg8kJbPno3Pznx6zQrCDTq3JnwAK+Tp8PAaypF3V8l5yENanmRPidGtN+4NN9Ye/u6/P35x+sabn2WTcf/jx7W9QGUFpw3rhUAIhYLVxJBKsRLSPoPCsWIM+uaBmqs7x1J2gcCTY574ffT+9Ru3vvPtv/r+29/hWYQOUDrfO2j4p/USTi4mo1YWiFIL0Ojk2YQXqFhoTB+DgZjyG+uDy5eTgeYzPvnVp+FoMprSmKxNh1NiOP3+975D+Hb3Ln/7f/0FD62px6imlfGk3kLSOUi4u5QPG6wTfE9EG2d/UlMraEnLMIEpS6Oqi45L3lK+9Z2/fsTO7JP73JRyP01EzAgEC06cbAIoScRpsqlr4OxDxOh4ZAt7fDyenZM+XAL8VoVg+GrJcrG9vdzdXpJTZingM+h+aZOvnTvbeO2KvONZ0g+//7Z5zOs1pbe5ozeBha2MovSCZqUnBoVTTEzyUITMoRCKsiht3UmDXi3ESl8HHJT79z+iA23Eyy8lzfPAQVZ3rxjRjmYNAbXYVZUNuZSVlc02X8559HjEB2eszSRjdn2xvxjs7g62tkrY6ASEqxGDz4aA2fYiVx6/fejarKkA9ryqWA8MjUaz5lHTsSR2JG7BbjCbjvjRgoP+mEjXhcNFw8Xg5+vWlmxQvHJZxVMNllUpqxZ1dVuke6gxC9tgufboobmBh2jNiiN81F6+NMybsBlIRSlqYtG2XCCXpuLweLEd1UEjANTWDVBgGyZUotQv1JUrTUtgitN/wa5SQi1zMxHhxt+JRS4Na8YFtZkXsRNZDfZ2y4AIiixHgTPyfktrkweDPMgmL4DOJJFhseQJ5OHV4dp0ydYc/oQDF3w0i+4Y4wEAmyC48yMc7bZS9UYJILpd5+0vABDs51d1vLbEw2MTtfXaDbfBaSwyWg0EuEpXM1incBYLDEwxvikTRjoiqzOJsuo7UYn8CwUZLSpmyozm87WHjxaz+WBzYhT4ISmJO2zXr7O3HpzPSBg0AMs44Uu54ILoHG9zq7MV7yvrG6kw56in4oyL4ourkDhroxBKpFqapIq9FagqsFRGVJSq3ZEaB+CAF2+dxlFpcBhnm1ETtUpT7MrROoFwBVqO+Lji8RNjjBBxIeDOspGLEfcZFOgdWmqIoVN6ekCQ8S1CEVtvMawa8uupnl0sEGTiyyzOPbVlxB2JmumdOZk0H+HwhALyFvf412mXFf8KOoyOI3y4aE9zKYK0y4TQ0ohc7LAnfPR4/OjRkNdkYHKF9kMRBXhT7+Z1BVWnToYC7LYEWYuBQ0RvdPVZI28octrIjw1dzrkOqWtNKgHKyOgH128eITcd9gV4ab2ggKrRtLuUW61aXMBPNmar8cx1hjmQUcVNmVFQzhhLt8kVo6hhAVqbLj74YOhD5ehlFwi302gx3NnmRqwbgIY1eOJOxgEArEFwF76ALc2rYycJS1dNZ3lCtcUhaxAcdbMtaPmd8tz4ZGWqIPlJNLI61+Z22FYGe+0x5wqQCuGIRrkrNNpu4xxztNFqnGIh3W60fvDOkCc+m+viOSfHWSrnfAC0vHp9fniVAChRMShoAZCQcFfrI13UBUJoGlVHuacXRVAqTlmRJXQ5JYRUO2lV2Zdh4LhY1kedXDSLtQ18TDZKQtC7LREKbZBzFUGyQhlY6RNiCnba9iUzQjFDRK9uE5Cz2fCvv8uKzWLv7QUBy8aKV4QH3KZevpxLMorjSDDFTSFAI3/ZZ9CI6cDs6py10pqFppq6HngNI41QslEsxkiWOqthZG3MDi+7N9V69y+I1GWr5xOdUc+4xWN5wTnGKYl9xQ6JqhAjjBkrY4pCf1mkETx9+GTzL/9yeH42WPCFSJ/muq7RzcWbZ4mbG8uT5y5MiaZLoYACWC4TJ1dDUaYErwyNUqe+uzE1ZnFcZHjpXowOcdTBCoRkcLdOxL3yUU86Br55T2lyBIj3ncpzdVBa5uKIUUmX63YECj08YYq189OzJ1/4wvT8fP3dH3JH5q6n3hOG5zNvujsGYQUk8e0NVAf7IIygN74EQDt0EFfNwtDaFRqYVsU/LFBSHttv310CXbxERby8IJkdeEQ2qc3HDnwNxbp7/AQo366IogxzC42SqIteJS84oW51upZv7e08/sf/6N3jp5c+vn/pf/z36Z/86fCttwYPHw7X1xdv3vMurKKpfNOoNqXdEfH6R00xafIYRZIqzAlbOwSKXWEId8BR61zP8yAEhSd2flMNR/FVR1F1LVTPXKwiyQJB0ytgsoj3FM55+BIGDyGKQaiJViA1cwYZ6YLAJigWeAC2s7U+4y7s5uHZz/8tngGNv/2dwe/+x+Hb31veueNEs+ivsmIJ9MLvZ/l+OhYGA9kCg9VY8uEJfRrKbLdBV/UyxN4OVzzoAf1LUwxSV8pa1wqCwtKTMFehdykVLXbc8FL4+gls2m2CChl7ALsdpicTKrmkg/wGIQTj7F2nD8qojXgkxFX/Sz8++PJPLI+fsgNwgVFfHMy9ZLXwRo/S4SHmHZ+Q2CaUmdjxGpGSIZFDoxW2CLoU6NNyVAFqOkqosLb6S6co7ykRqhlUwRI6F5H5Ge9dqIQiAC1pzDBQcwCNLHAcx6oU+PTz6JA1ze/S5u8kgJyUWZzRN/BlMiRafHTdVktS9tpq9uEv9/QJb+5FFKSIpzCBAcncpXfC1enIiZUXvWrf4+pxMYMi7wFOdb5UgqrIDWB1d5ycQRvEeJG8DoOhqTBVlCCqXrHqspmuhFIZPPam3Ghak6LzaoGREHCkmStbwxJPJfJ7zr7JSmkwcYxqayvOsxFU+ITEuaSyTElrIoGEdXRE6mKA6OpK09c1V2fkGXNLF0UhFqXOwHn05EmNJxYranBQ6TM7CnJQWl1izj9aWfUlV+CgM6mcecXnMW7pn/UWPiUsdatscFFoUV/ZAFuFPnQODXjC1dHQmW27nUbzU0qnubrAIIy+IOdPnVKxCkvr8GOp5wwUxbFLUWOnhHM5Vl3dEelSEcf0zyIpcBDp9NcK2/rksYqtsLvOEoS6qpZGFUPmtzRakVIaelxSEPQJLqVD+6kZRGc0FOOFqoRVsaP5DUgXk/QNh7mKmdchuODZkUZCk3SitxyTDYolKjLlIqIgUjKaLGrknxSunK44F4pMsntRjbAilppQVELV8axP9np5Ca4GFNXIF1+B47tr6lgVpLAfVxoxcIpiNUb7ftk7jfCn1/nLVo31mlrikaHSq8z56NKZBriLa1SV0epJnV5NSqnoJUQV2bAlLkSnng2BzFf2gqu8LY3dIBkdI2ac1Cd/pwxAWZvdIpBLWQV58lsKItFVXz338VCpJdpXx6Kkp6q84AV4zDPSIshv81oHkxJthNUoRdURakash1TnUJsK+EBQxWr9q3ZGpbTFbnchqzDIo0GxI0lY5YfkIw3suYMo1XJl6AlQb0zJNKPjJXpRiqHZKEs50qsSffKo4ZwLaEk1Hhs1ZIggZJJJaiCiImouWKxw1FHmi0W27L9Up2kmjm6SARQWFPaVuTlRiCjR77CVUdecFHNGEsgd0zyAoQ33q1NMNcVbte7Y8HfNHz0b7fIJo7OzU+6o+YgqRuNv0Bm1YMQTxytzDoJY7NPFBDcNDsVcvdhs0mW9rDVNcOIh7PjGC1QoGWU7FB1ujusWKWswf5rYj1voMgLeAvMJUtplXSZWelc0ot1PMTn+P0r51AvosBYpuOs8d9j0WB8542wzKbmPR0GMaPxDPrikI9vpj0waJa1jMYamxmSTTlsLPr7nHUD+njCp4laPz0dn/JUCV+8WFAEgKjh6Hapob0uVH9SWPm41mtKY4RBHw9wfGpK+HfdgbPi77ooCXFp1lPgYD5qYQkvi02XMOACROHIGdoCKoNOlrYCXYoeOWEqbmDsKxBiMk2hl/PkGtd+hBp8D5ZINh0731zffvY219vew6aeQZl4cAxqtnMnDLoMCLa64rAZMHbDS94VCZwiNDq2aORml4YDXKDUodC8Z9utZIlPa457M8lywV5bVYR9H94dGMzGVOWhiMWFyseOnycWWF1D+foMIcon3kpqnyd5C+I+SDXosAMIPjWRGpiU+dkejrF18LgYMzbtOaUzbAeiZrsRLjJ0bEmWlNOR9V4h08lqrSV5zqtI+EVFxHOaolTjcH61EdXbcMqi/p0YD+HA624XSQdCNEYIQXXIHA764wZtKyFHgXxtPeQsPY8kPV+Ahn9j67RCeMuUrRrTYmGRhIqkJp6OS8LjQe0MfqGIRTooUiuFN7EBAjWQlXiRh/UB0palhC0rEQDnmK6ZnpzMGK4GFxYtoGijRWvRqQIdcKey1TVcqzrt0lg59s0tJKLaKoQu0nzKn8Czhzt3bh4fXxuPpeMIcH9FBnBFBOuzmkTRNUefP42rWZkfVhOj9cTHzvplixY+AvCnXc5otlYI5euSjhNAWN3kqsDHoB9Cv3Xt9fdOvKAmbXh+PJqkdYdeGMtbOlWIB1w4BIVOlW2pxp3mIYEHSYiygt4II79WD/bt3j+5/8ijWolIMQz6V9UHRcs6zFG6mSZnspHWYaBZ4GJWy8E0s3xphMZvGAUQwZlycwdYxTQjr6T31FqDQo6GZbshLKTTMX9q/LCDQ8EybFy34Zq53ib6/kt11C2mQdEsMZvnTmC4W7VIS95J4Ud2bNzrY9PrEWhucRkl8WJyfj/hix36+nADXxng68/beNHGwvL6SDU4u3t42WlzjecTnQ/4WGk8i4w6Z+TifjCZrGUIeo8HkdANUbLM70GiLmr1mdhHF7OjJQdSVQUu2IYKY8FyRYnD5YjU8cOUoF0gQ7LIgY4u3xkWMCKQuu6Ts+DVgW+AaBYjvUiHLj8uEtxfm65K1zz+rQwUi3yNeLHg6tFgYSl4aAhN/04CX0LCGIMZYfNTcdGOQL4QaQSh28YkBN69lVoHRhDnM4ya6ecpMZOHIgBK+OGibPue1MIka5xyLgiBbRHCzUtbHLyhFf+KFFPKlpzLcBCDs9FJxMAkcF2TfSRzykhEB0SVVqwFgOMx7jwjwEhCvFtNJQKqX74LAiRez07P3P3zgmJ0v+ACIpEKBWPk0kQXSN2T4uM1PN7GFJXQiGEOOHgFPWNmlDPhTNF7mHRju8RO8GDMhveiNxoTCDUTCIZ/iyRYs6hRRYlKgIzm0mEHhT0j9m3/77/7kz/4n/TjJF0wCe0SFdyt5nXyud3M/u/KcAfSyZMQxwAldU/PakMHHWpusGKNQCEacyzhI6JlubW6TquDkW7+EdsYnKmczvroBx3x4zgtD87oK1XbZzZd6zs99xcscr7mf50QkBz6iFjMYxgJ2WDFIIh90gwuq5jMUyDNdlyOuecRoyopm7vg81JiSxrlSEnCjawdjMxnzdVteC3x0PPizP3/L58oYS8ow5eHEQYbT91THG/MByIe8BW7EFfc/JyHdECJ2fJGAyeLcWfJqNKnh9g8+w5MEpxbfIJqSoDVhz/gltYzLlJdhGSzWH+KALy4+TqjCo4wDi1wi7qN9lUOe8fFkPGLlIk+8ilUa14OiXAFdUCPHFFfIgy9WQHT2pTB8brz4djZUghuJsV+N5CsIW361fW1tAyL/cJoBIHAsjdgCJSRQsw7iPF9+0b1ZvqlDjEYuKOgkUroB1gxynHGJARPQUYNiphlZBnOk54yAvrgWLQmQlhJ0HkBnQuUprYspQXUN8uLNC1LwEUZTI8NZVpnnvoQzn8zO+cKQ207CnKAar9pzwUl0KrFJgfQOpxP/74YJfwcpe3fjqCeKg16PnH1VeCVjxBZtjSRlaeAbb7MzvvpDOE752IP118WUaXhKRpnPwsYnx4MaqWCFd6ayqSPuOMk0hQ0DDAyLii9Deivh7hGiCtTgxOSAQ5jgz2DgI9ctMHkL4io5wxxNQ0F0zBSKEaKBO9ZCYnECG56bF0SPDtdkA1sX6fYdfydRplCG0QZo+LqSQRmOeK/ebMh4gJ5YQM8K6taWrGHdARCIsc3ENBZJSSHilSE1qdLMeAQrcdSK7rsOupbxkQmpwqtTwNc5cTPyqiEydSVLgGgz2U2kc/EQArKdXGZqxOKEzIoGGDNO7j9MWKejgVO7nMSU9YWAk24E20QgY8Wa5coVYVzfvTIqCLkWuGYhTcNtBN9bwmcyoFC34C8ZNBYCFiwvIlw+/KtbC94S48ULBiXSmf2MxIB9EmFyuLn4Op6psjQ7ArxJgy+st3ooBGzxRZCz5/zZN5e9mRngWNW7sMSPSxeMALDu+o1yrFRBo3bjgOuOyFloc+WlLxMcZeQ+HePBmO+GOAZeO9yoRVS3XQvEQxSZGXTSNCAMl18uYobzd7VYREmWZBkeE9nplLQ+5YsRLrW8vtK+O8cfIFuczXWYDHDR4Iq55A8CkMdcdBg7BpmkwZoDg/lMqtnpKUYxYQ+AuJ8KC5zmFunDbphZd+67VagQNsC9MM5Ale81gorEykf1hDoVZfHV4Tbc8UvDXt8y3hCjkJMTSycpSaqg8aLOH+l2r+EKZ5gsRABApARQ0Wzq84XX7GUZHeJh0s4X5JtRY23jxW4i6shoAWZ3bbpo7moD6PrNicEfc/3DIhPBwalhz7CgWjxe/DJ+0QIY8thMS7TaSGbxyYHEcVVimXDlz0fVuOCF35xyUoNJ8PC4tKBa/AkdJC+3sECm/G/CtP118KaafQAAAABJRU5ErkJggg==" alt=""><b>The Asking Price</b><a id="yt" href="#">Watch on YouTube</a></div>
+  <h1 id="h1">Every ZIP code, ranked</h1>
+  <p class="sub" id="sub"></p>
+  <div class="pick"><select id="metro" aria-label="Metro"></select></div>
+
+  <section class="card" id="sum" hidden>
+    <div class="two">
+      <div><div class="lab down">Falling fastest</div><div id="worst"></div></div>
+      <div><div class="lab up">Holding up best</div><div id="best"></div></div>
+    </div>
+    <p class="line" id="line"></p>
+  </section>
+
+  <div class="find" id="findwrap" hidden><input id="find" type="search" placeholder="Find your ZIP or town" aria-label="Find your ZIP or town" autocomplete="off" inputmode="search"></div>
+  <table id="tbl" hidden>
+    <thead><tr><th>#</th><th>ZIP</th><th class="n">Typical value</th><th class="n">1 year</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="none" id="none" hidden></div>
+  <button class="more" id="more" type="button" hidden></button>
+  <p class="note" id="note"></p>
+
+  <section class="ask" id="ask" hidden></section>
+
+  <details>
+    <summary>How we calculate</summary>
+    <div class="method" id="method"></div>
+  </details>
+  <div class="foot" id="foot"></div>
+</div>
+</div>
+<script>
+(function () {
+  var D = {"asof":"October 2026","yearAgo":"October 2025","metros":[{"n":"Akron, OH","s":"akron-oh","full":"Akron, OH"},{"n":"Albany, NY","s":"albany-ny","full":"Albany-Schenectady-Troy, NY"},{"n":"Albuquerque, NM","s":"albuquerque-nm","full":"Albuquerque, NM"},{"n":"Allentown, PA","s":"allentown-pa","full":"Allentown-Bethlehem-Easton, PA-NJ"},{"n":"Atlanta, GA","s":"atlanta-ga","full":"Atlanta-Sandy Springs-Alpharetta, GA"},{"n":"Augusta, GA","s":"augusta-ga","full":"Augusta-Richmond County, GA-SC"},{"n":"Austin, TX","s":"austin-tx","full":"Austin-Round Rock-Georgetown, TX"},{"n":"Bakersfield, CA","s":"bakersfield-ca","full":"Bakersfield, CA"},{"n":"Baltimore, MD","s":"baltimore-md","full":"Baltimore-Columbia-Towson, MD"},{"n":"Baton Rouge, LA","s":"baton-rouge-la","full":"Baton Rouge, LA"},{"n":"Birmingham, AL","s":"birmingham-al","full":"Birmingham-Hoover, AL"},{"n":"Boise City, ID","s":"boise-city-id","full":"Boise City, ID"},{"n":"Boston, MA","s":"boston-ma","full":"Boston-Cambridge-Newton, MA-NH"},{"n":"Bridgeport, CT","s":"bridgeport-ct","full":"Bridgeport-Stamford-Norwalk, CT"},{"n":"Buffalo, NY","s":"buffalo-ny","full":"Buffalo-Cheektowaga, NY"},{"n":"Cape Coral, FL","s":"cape-coral-fl","full":"Cape Coral-Fort Myers, FL"},{"n":"Charleston, SC","s":"charleston-sc","full":"Charleston-North Charleston, SC"},{"n":"Charlotte, NC","s":"charlotte-nc","full":"Charlotte-Concord-Gastonia, NC-SC"},{"n":"Chicago, IL","s":"chicago-il","full":"Chicago-Naperville-Elgin, IL-IN-WI"},{"n":"Cincinnati, OH","s":"cincinnati-oh","full":"Cincinnati, OH-KY-IN"},{"n":"Cleveland, OH","s":"cleveland-oh","full":"Cleveland-Elyria, OH"},{"n":"Colorado Springs, CO","s":"colorado-springs-co","full":"Colorado Springs, CO"},{"n":"Columbia, SC","s":"columbia-sc","full":"Columbia, SC"},{"n":"Columbus, OH","s":"columbus-oh","full":"Columbus, OH"},{"n":"Dallas, TX","s":"dallas-tx","full":"Dallas-Fort Worth-Arlington, TX"},{"n":"Deltona, FL","s":"deltona-fl","full":"Deltona-Daytona Beach-Ormond Beach, FL"},{"n":"Denver, CO","s":"denver-co","full":"Denver-Aurora-Lakewood, CO"},{"n":"Des Moines, IA","s":"des-moines-ia","full":"Des Moines-West Des Moines, IA"},{"n":"Detroit, MI","s":"detroit-mi","full":"Detroit-Warren-Dearborn, MI"},{"n":"Durham, NC","s":"durham-nc","full":"Durham-Chapel Hill, NC"},{"n":"El Paso, TX","s":"el-paso-tx","full":"El Paso, TX"},{"n":"Fresno, CA","s":"fresno-ca","full":"Fresno, CA"},{"n":"Grand Rapids, MI","s":"grand-rapids-mi","full":"Grand Rapids-Kentwood, MI"},{"n":"Greensboro, NC","s":"greensboro-nc","full":"Greensboro-High Point, NC"},{"n":"Greenville, SC","s":"greenville-sc","full":"Greenville-Anderson, SC"},{"n":"Harrisburg, PA","s":"harrisburg-pa","full":"Harrisburg-Carlisle, PA"},{"n":"Hartford, CT","s":"hartford-ct","full":"Hartford-East Hartford-Middletown, CT"},{"n":"Houston, TX","s":"houston-tx","full":"Houston-The Woodlands-Sugar Land, TX"},{"n":"Indianapolis, IN","s":"indianapolis-in","full":"Indianapolis-Carmel-Anderson, IN"},{"n":"Jackson, MS","s":"jackson-ms","full":"Jackson, MS"},{"n":"Jacksonville, FL","s":"jacksonville-fl","full":"Jacksonville, FL"},{"n":"Kansas City, MO","s":"kansas-city-mo","full":"Kansas City, MO-KS"},{"n":"Knoxville, TN","s":"knoxville-tn","full":"Knoxville, TN"},{"n":"Lakeland, FL","s":"lakeland-fl","full":"Lakeland-Winter Haven, FL"},{"n":"Las Vegas, NV","s":"las-vegas-nv","full":"Las Vegas-Henderson-Paradise, NV"},{"n":"Little Rock, AR","s":"little-rock-ar","full":"Little Rock-North Little Rock-Conway, AR"},{"n":"Los Angeles, CA","s":"los-angeles-ca","full":"Los Angeles-Long Beach-Anaheim, CA"},{"n":"Louisville, KY","s":"louisville-ky","full":"Louisville/Jefferson County, KY-IN"},{"n":"Madison, WI","s":"madison-wi","full":"Madison, WI"},{"n":"McAllen, TX","s":"mcallen-tx","full":"McAllen-Edinburg-Mission, TX"},{"n":"Memphis, TN","s":"memphis-tn","full":"Memphis, TN-MS-AR"},{"n":"Miami, FL","s":"miami-fl","full":"Miami-Fort Lauderdale-Pompano Beach, FL"},{"n":"Milwaukee, WI","s":"milwaukee-wi","full":"Milwaukee-Waukesha, WI"},{"n":"Minneapolis, MN","s":"minneapolis-mn","full":"Minneapolis-St. Paul-Bloomington, MN-WI"},{"n":"Nashville, TN","s":"nashville-tn","full":"Nashville-Davidson--Murfreesboro--Franklin, TN"},{"n":"New Haven, CT","s":"new-haven-ct","full":"New Haven-Milford, CT"},{"n":"New Orleans, LA","s":"new-orleans-la","full":"New Orleans-Metairie, LA"},{"n":"New York, NY","s":"new-york-ny","full":"New York-Newark-Jersey City, NY-NJ-PA"},{"n":"North Port, FL","s":"north-port-fl","full":"North Port-Sarasota-Bradenton, FL"},{"n":"Ogden, UT","s":"ogden-ut","full":"Ogden-Clearfield, UT"},{"n":"Oklahoma City, OK","s":"oklahoma-city-ok","full":"Oklahoma City, OK"},{"n":"Omaha, NE","s":"omaha-ne","full":"Omaha-Council Bluffs, NE-IA"},{"n":"Orlando, FL","s":"orlando-fl","full":"Orlando-Kissimmee-Sanford, FL"},{"n":"Oxnard, CA","s":"oxnard-ca","full":"Oxnard-Thousand Oaks-Ventura, CA"},{"n":"Palm Bay, FL","s":"palm-bay-fl","full":"Palm Bay-Melbourne-Titusville, FL"},{"n":"Philadelphia, PA","s":"philadelphia-pa","full":"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD"},{"n":"Phoenix, AZ","s":"phoenix-az","full":"Phoenix-Mesa-Chandler, AZ"},{"n":"Pittsburgh, PA","s":"pittsburgh-pa","full":"Pittsburgh, PA"},{"n":"Portland, OR","s":"portland-or","full":"Portland-Vancouver-Hillsboro, OR-WA"},{"n":"Providence, RI","s":"providence-ri","full":"Providence-Warwick, RI-MA"},{"n":"Provo, UT","s":"provo-ut","full":"Provo-Orem, UT"},{"n":"Raleigh, NC","s":"raleigh-nc","full":"Raleigh-Cary, NC"},{"n":"Richmond, VA","s":"richmond-va","full":"Richmond, VA"},{"n":"Riverside, CA","s":"riverside-ca","full":"Riverside-San Bernardino-Ontario, CA"},{"n":"Rochester, NY","s":"rochester-ny","full":"Rochester, NY"},{"n":"Sacramento, CA","s":"sacramento-ca","full":"Sacramento-Roseville-Folsom, CA"},{"n":"Salt Lake City, UT","s":"salt-lake-city-ut","full":"Salt Lake City, UT"},{"n":"San Antonio, TX","s":"san-antonio-tx","full":"San Antonio-New Braunfels, TX"},{"n":"San Diego, CA","s":"san-diego-ca","full":"San Diego-Chula Vista-Carlsbad, CA"},{"n":"San Francisco, CA","s":"san-francisco-ca","full":"San Francisco-Oakland-Berkeley, CA"},{"n":"San Jose, CA","s":"san-jose-ca","full":"San Jose-Sunnyvale-Santa Clara, CA"},{"n":"Seattle, WA","s":"seattle-wa","full":"Seattle-Tacoma-Bellevue, WA"},{"n":"Spokane, WA","s":"spokane-wa","full":"Spokane-Spokane Valley, WA"},{"n":"Springfield, MA","s":"springfield-ma","full":"Springfield, MA"},{"n":"St. Louis, MO","s":"st-louis-mo","full":"St. Louis, MO-IL"},{"n":"Stockton, CA","s":"stockton-ca","full":"Stockton, CA"},{"n":"Syracuse, NY","s":"syracuse-ny","full":"Syracuse, NY"},{"n":"Tampa, FL","s":"tampa-fl","full":"Tampa-St. Petersburg-Clearwater, FL"},{"n":"Toledo, OH","s":"toledo-oh","full":"Toledo, OH"},{"n":"Tucson, AZ","s":"tucson-az","full":"Tucson, AZ"},{"n":"Tulsa, OK","s":"tulsa-ok","full":"Tulsa, OK"},{"n":"Urban Honolulu, HI","s":"urban-honolulu-hi","full":"Urban Honolulu, HI"},{"n":"Virginia Beach, VA","s":"virginia-beach-va","full":"Virginia Beach-Norfolk-Newport News, VA-NC"},{"n":"Washington, DC","s":"washington-dc","full":"Washington-Arlington-Alexandria, DC-VA-MD-WV"},{"n":"Wichita, KS","s":"wichita-ks","full":"Wichita, KS"},{"n":"Winston, NC","s":"winston-nc","full":"Winston-Salem, NC"},{"n":"Worcester, MA","s":"worcester-ma","full":"Worcester, MA-CT"}],"form":"https://subscribe-forms.beehiiv.com/23c525a5-c8c5-4edd-83df-3ccd5700d867","formv":2,"channel":"https://www.youtube.com/@askingpricetv"};
+  var $ = function (id) { return document.getElementById(id); };
+  var usd = function (v) { return "$" + Math.round(v).toLocaleString("en-US"); };
+  var pct = function (v) { var s = (v * 100).toFixed(1); return (v > 0 ? "+" : v < 0 ? "−" : "") + s.replace("-", "") + "%"; };
+  var cls = function (v) { return v * 100 < -1 ? "down" : v * 100 > 1 ? "up" : "flat"; };   // same band as the metro page
+  var bySlug = {};
+  D.metros.forEach(function (m) {
+    bySlug[m.s] = m;
+    var o = document.createElement("option"); o.value = m.s; o.textContent = m.n; $("metro").appendChild(o);
+  });
+  $("yt").href = D.channel;
+  var P = new URLSearchParams(location.search), cur = null, Z = [], shown = 0, STEP = 50;
+
+  function city(m) { return m.n.split(",")[0]; }
+  function load(s) {
+    var m = bySlug[s]; if (!m) return;
+    $("metro").value = s;
+    fetch("data/" + s + ".json").then(function (r) { return r.json(); }).then(function (d) { show(m, d); })
+      .catch(function () { $("none").hidden = false; $("none").textContent = "Couldn't load the ZIP codes. Check your connection and reload."; });
+  }
+  function row(z, i) {
+    var tr = document.createElement("tr"); tr.dataset.k = (z[0] + " " + z[1]).toLowerCase();
+    tr.innerHTML = "<td class=\"rk\">" + (i + 1) + "</td><td class=\"z\"><b>" + z[0] + "</b><span>" + z[1] + "</span></td>" +
+      "<td class=\"n\">" + usd(z[2]) + (z[4] <= -0.01 ? "<small>" + pct(z[4]).replace("%", "") + "% from peak</small>" : "<small>at its high</small>") + "</td>" +
+      "<td class=\"n\"><span class=\"chg " + cls(z[3]) + "\">" + pct(z[3]) + "</span></td>";
+    return tr;
+  }
+  function mini(z) { return "<div class=\"mini\"><span>" + z[0] + " " + z[1] + "</span><b class=\"" + cls(z[3]) + "\">" + pct(z[3]) + "</b></div>"; }
+  function more() {
+    var tb = $("rows"), end = Math.min(Z.length, shown + STEP);
+    for (var i = shown; i < end; i++) tb.appendChild(row(Z[i], i));
+    shown = end;
+    $("more").hidden = shown >= Z.length;
+    $("more").textContent = "Show " + Math.min(STEP, Z.length - shown) + " more (" + (Z.length - shown) + " left)";
+  }
+  function show(m, d) {
+    cur = m; Z = d.z; shown = 0; $("rows").innerHTML = ""; $("find").value = ""; $("none").hidden = true;
+    var c = city(m), n = Z.length, down = Z.filter(function (z) { return z[3] < -0.01; }).length, up = Z.filter(function (z) { return z[3] > 0.01; }).length;
+    $("h1").textContent = c + "'s " + n + " ZIP codes, ranked";
+    $("sub").textContent = "Every ZIP in the " + d.full.replace(/-/g, "–") + " metro, from the biggest drop in home values over the past year to the biggest gain. Zillow data through " + D.asof + ".";
+    $("worst").innerHTML = Z.slice(0, 3).map(mini).join("");
+    $("best").innerHTML = Z.slice(-3).reverse().map(mini).join("");
+    $("line").textContent = down + " of " + n + " ZIP codes are down more than 1% from a year ago, " + up + " are up more than 1%, and the rest are about flat. " +
+      "The " + c + " metro as a whole is " + pct(d.c1).replace("+", "up ").replace("−", "down ") + " (" + d.st.toLowerCase() + ").";
+    $("note").textContent = (d.dropped ? d.dropped + " ZIP code" + (d.dropped > 1 ? "s" : "") + " with gaps in Zillow's data over the past year " + (d.dropped > 1 ? "are" : "is") + " left out. " : "") +
+      "Small ZIP codes can swing more from month to month than the metro as a whole.";
+    $("sum").hidden = $("findwrap").hidden = $("tbl").hidden = false;
+    more();
+    document.title = c + " ZIP codes, ranked · The Asking Price";
+    var url = new URL(location.href); url.searchParams.set("m", m.s); try { history.replaceState(null, "", url); } catch (e) {}
+    try { localStorage.setItem("ap-metro", m.s); } catch (e) {}
+    ask(m);
+  }
+  $("more").addEventListener("click", more);
+  $("metro").addEventListener("change", function () { load(this.value); });
+  $("find").addEventListener("input", function () {
+    var t = this.value.trim().toLowerCase(), tb = $("rows");
+    if (!t) { tb.innerHTML = ""; shown = 0; more(); $("none").hidden = true; return; }
+    tb.innerHTML = ""; var hits = 0;
+    Z.forEach(function (z, i) { var r = row(z, i); if (r.dataset.k.indexOf(t) >= 0) { r.className = "hit"; tb.appendChild(r); hits++; } });
+    $("more").hidden = true;
+    $("none").hidden = hits > 0; $("none").textContent = "No ZIP or town matching \"" + this.value + "\" in the " + city(cur) + " metro. Try another metro above.";
+  });
+
+  // Readers who arrive from our emails are subscribers already; anyone else (a forwarded link) gets one sign-up box.
+  var SOURCE = P.get("utm_source") || "zip-page";
+  var SUBSCRIBER = /^(welcome|newsletter)/.test(SOURCE) || /beehiiv/.test(document.referrer);
+  function ask(m) {
+    if (SUBSCRIBER) return;
+    var tags = "?utm_source=" + encodeURIComponent(SOURCE) + "&utm_medium=zip-page&utm_campaign=" + encodeURIComponent(m.s) +
+               "&referrer=" + encodeURIComponent(location.origin + location.pathname) + "&fv=" + D.formv;
+    $("ask").hidden = false;
+    $("ask").innerHTML = "<h3>Get " + city(m) + "'s ZIP codes every month</h3><p>Plus our Sunday email: the week's cities, the real case behind each one, and the full numbers. Free.</p>" +
+      "<iframe class=\"beehiiv-embed\" title=\"Sign up\" frameborder=\"0\" scrolling=\"no\" src=\"" + D.form + tags + "\" style=\"width:100%;height:116px;margin:0;border:0;background:transparent;display:block\"></iframe>" +
+      "<div class=\"fine\">One email a week. Unsubscribe anytime.</div>";
+  }
+
+  $("method").innerHTML =
+    "<p><b>Typical value</b> is the Zillow Home Value Index for the ZIP code: the value of a mid-priced home there, seasonally adjusted, rounded to the nearest $1,000. " +
+    "<b>1 year</b> compares " + D.asof + " with " + D.yearAgo + ". <b>From peak</b> is how far today's value is under its highest month since 2000, where Zillow's data starts.</p>" +
+    "<p>ZIP codes are ranked within their metro, from the biggest drop to the biggest gain. Within 1% either way counts as about flat. We include every ZIP code Zillow publishes with a full year of data. We update these numbers once a month.</p>";
+  $("foot").innerHTML = "Data: Zillow Research public data (zillow.com/research/data), through " + D.asof + ". Information only, not financial or real-estate advice, and not an appraisal of any home.<br>" +
+    "<a href=\"/\">Look up any metro</a> · © The Asking Price · <a href=\"" + D.channel + "\">youtube.com/@askingpricetv</a>";
+
+  var start = P.get("m"), saved = null;
+  try { saved = localStorage.getItem("ap-metro"); } catch (e) {}
+  if (start && bySlug[start]) load(start);
+  else if (saved && bySlug[saved]) load(saved);
+  else { $("metro").insertAdjacentHTML("afterbegin", "<option value=\"\" selected disabled>Pick your metro</option>"); $("sub").textContent = "Pick your metro to see every ZIP code in it, ranked from the biggest drop in home values to the biggest gain."; }
+})();
+</script>
+<script async src="https://subscribe-forms.beehiiv.com/embed.js"></script>
+</body>
+</html>
