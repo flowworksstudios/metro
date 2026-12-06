@@ -293,9 +293,9 @@
   }
 
   // ---- the form's iframe talks to us directly (we don't load beehiiv's embed.js). beehiiv announces itself
-  // (child-loaded), we answer parent-loaded with handlesRedirect:false so its success redirect stays inside the
-  // iframe, and we size the iframe from its styles messages. On success beehiiv sends the iframe to our own
-  // /subscribed.html (the form's success redirect), which posts ap:subscribed to this page.
+  // (child-loaded), we answer parent-loaded, and we size the iframe from its styles messages. A completed sign-up
+  // sends beehiiv:success-toast (seen on a real test sign-up 2026-12-05, for a new and an already-subscribed address
+  // alike). beehiiv also posts the typed email in another message: we ignore it and never store it.
   var FORM_ORIGIN = new URL(D.form).origin;
   window.addEventListener("message", function (e) {
     var d = e.data || {}, f = $("bhf");
@@ -304,6 +304,7 @@
     if (d.type === "beehiiv:child-loaded") f.contentWindow.postMessage({ type: "beehiiv:parent-loaded", payload: { handlesRedirect: false } }, FORM_ORIGIN);
     else if (d.type === "beehiiv:styles" && d.payload && d.payload.height) f.style.height = d.payload.height;
     else if (d.type === "beehiiv:challenge") f.style.height = "350px";
+    else if (d.type === "beehiiv:success-toast") joined();
   });
 
   // ---- the sign-up is one bar pinned to the bottom. Its button (and, once per visitor, a timer 8 s after the answer)
