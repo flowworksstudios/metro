@@ -229,7 +229,7 @@
       v.hidden = false; v.innerHTML = "<div class=\"lab\" style=\"margin-top:0\">We covered " + m.n.split(",")[0] + " in</div>";
       m.ep.forEach(function (k) { var e = D.eps[k], a = document.createElement("a"); a.href = e.u; a.target = "_blank"; a.rel = "noopener"; a.textContent = "▶ " + e.t; v.appendChild(a); });
     } else v.hidden = true;
-    ask($("ask1"), m); ask($("ask2"), m); $("ask1").hidden = false;
+    ask($("ask1"), m); $("ask1").hidden = false; $("ask2").hidden = true; $("ask2").innerHTML = "";   // one sign-up box once a metro is shown
     var url = new URL(location.href); url.searchParams.set("m", m.s);
     try { history.replaceState(null, "", url); } catch (e) {}
     document.title = m.n + " home prices · The Asking Price";
