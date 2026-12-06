@@ -94,6 +94,10 @@
   .ap .pop h3 { font:700 22px/1.25 var(--sans); margin:0 34px 6px 0; }
   .ap .pop p { font:15px/1.5 var(--serif); color:#cfd5e1; margin:0 0 14px; }
   .ap .pop .fine { font:12px var(--sans); color:#9aa3b5; margin:8px 0 0; }
+  .ap .pop label.city { display:block; font:700 17px/1.35 var(--sans); color:#fff; margin:0; }
+  .ap .pop .why { font:15px/1.4 var(--sans); color:#cfd5e1; margin:2px 0 8px; }
+  .ap .pop select { display:block; width:100%; box-sizing:border-box; height:50px; padding:0 38px 0 14px; margin:0 0 10px; font:17px var(--sans); color:var(--navy); border:0; border-radius:8px; -webkit-appearance:none; appearance:none;
+        background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%230e1626' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center; }
   .ap .pop input[type=email] { display:block; width:100%; box-sizing:border-box; min-height:50px; padding:0 14px; font:17px var(--sans); color:var(--navy); background:#fff; border:0; border-radius:8px; }
   .ap .pop .send { display:block; width:100%; min-height:50px; margin:10px 0 0; font:700 17px var(--sans); color:var(--navy); background:#fff; border:0; border-radius:8px; cursor:pointer; }
   .ap .pop .send:disabled { opacity:.65; cursor:default; }
@@ -248,6 +252,7 @@
   // ---- answer ----
   function tile(id, v, txt, rank) { var e = $(id); e.textContent = txt; e.className = "v" + (v !== null && v < -0.0049 ? " neg" : ""); $(id + "r").textContent = rank || ""; }
   function pick(m, quiet) {
+    if (!quiet) store("ap-home", m.s);   // the reader chose it themselves
     q.value = ""; render(); q.blur();
     $("card").hidden = false;
     $("name").textContent = m.n;
@@ -278,7 +283,8 @@
   }
 
   // ---- email ask: our own form. It posts the email to our sign-up service (newsletter/resend/worker.js) with two tags:
-  // source = the video the reader came from (?v=ep05 in the description link), metro = the metro they looked up.
+  // source = the video the reader came from (?v=ep05 in the description link), metro = the city they say they live in or
+  // near (blank is fine). looked = the metro on screen, used only for the link in the welcome email.
   // Nothing else about the reader is sent.
   var P = new URLSearchParams(location.search);
   var SOURCE = P.get("utm_source") || (P.get("v") ? "youtube-" + P.get("v").toLowerCase() : "metro-page");
@@ -287,15 +293,28 @@
     if (!m) return "Which ZIP codes in your metro are falling fastest?";
     return "Which " + m.n.split(",")[0] + " ZIP codes are " + (m.c1 > 0.01 ? "rising" : "falling") + " fastest?";
   }
+  function pitch(m) {
+    return "See every ZIP code in " + (m ? "the " + m.n.split(",")[0] : "your") + " metro, ranked from the biggest drop to the biggest gain. Sent to your inbox right away. Free, with our Sunday email.";
+  }
   function ask(el, m, hid) {
-    var city = m ? m.n.split(",")[0] : "your metro";
+    // Filled in only with a metro the reader picked here: a video's link opens on its own city, not theirs.
+    var home = store("ap-home");
     el.innerHTML = "<h3" + (hid ? " id=\"" + hid + "\"" : "") + ">" + offer(m) + "</h3>" +
-      "<p>See every ZIP code in " + (m ? "the " + city : "your") + " metro, ranked from the biggest drop to the biggest gain. Sent to your inbox right away. Free, with our Sunday email.</p>" +
-      "<form id=\"suf\" novalidate><input type=\"email\" id=\"sue\" name=\"email\" autocomplete=\"email\" inputmode=\"email\" placeholder=\"Your email\" aria-label=\"Your email\">" +
+      "<p>" + pitch(m) + "</p>" +
+      "<form id=\"suf\" novalidate><label class=\"city\" for=\"suc\">Which city do you live in or near?</label>" +
+      "<div class=\"why\" id=\"suw\">So your Sunday email can show home prices where you live.</div>" +
+      "<select id=\"suc\" name=\"city\" aria-describedby=\"suw\"><option value=\"\">Choose your city</option>" +
+      M.map(function (x) { return "<option value=\"" + x.s + "\"" + (x.s === home ? " selected" : "") + ">" + x.n + "</option>"; }).join("") + "</select>" +
+      "<input type=\"email\" id=\"sue\" name=\"email\" autocomplete=\"email\" inputmode=\"email\" placeholder=\"Your email\" aria-label=\"Your email\">" +
       "<input class=\"hp\" name=\"website\" tabindex=\"-1\" autocomplete=\"off\" aria-hidden=\"true\">" +
       "<button class=\"send\" type=\"submit\">Get it free</button></form>" +
       "<div class=\"fine\">One email a week. Unsubscribe anytime.</div>";
     $("suf").addEventListener("submit", send);
+    $("suc").addEventListener("change", function () {   // the offer follows the city they pick
+      var x = bySlug[this.value]; if (!x) return;
+      cur = x;
+      el.querySelector("h3").textContent = offer(x); el.querySelector("p").textContent = pitch(x);
+    });
   }
 
   // The service checks the address (typos, throwaway inboxes, domains that can't receive mail) before it saves anything,
@@ -307,7 +326,7 @@
     if (!f.email.value.trim()) { f.email.focus(); return; }
     b.disabled = true; b.textContent = "Sending…";
     fetch(D.signup, { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: f.email.value, website: f.website.value, metro: cur ? cur.s : "", source: SOURCE }) })
+      body: JSON.stringify({ email: f.email.value, website: f.website.value, metro: f.city.value, looked: cur ? cur.s : "", source: SOURCE }) })
       .then(function (r) { return r.json(); })
       .catch(function () { return { error: "We couldn't reach our server. Check your connection and try again." }; })
       .then(function (a) {
