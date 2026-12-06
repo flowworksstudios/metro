@@ -93,6 +93,8 @@
   .ap .pop .fine { font:12px var(--sans); color:#9aa3b5; margin:8px 0 0; }
   .ap .pop iframe.beehiiv-embed { width:100% !important; max-width:100%; }
   @media (min-width:600px) { .ap .pop { align-items:center; } .ap .pop .box { border-radius:14px; } }
+  .ap .again { display:block; width:100%; min-height:48px; margin:14px 0; padding:0 12px; font:700 15px var(--sans); color:var(--navy); background:none; border:1px solid var(--navy); border-radius:8px; cursor:pointer; }
+  .ap .again[hidden] { display:none; }
   body.ap-bar .ap .wrap { padding-bottom:84px; }
   .ap details { margin:18px 0 0; border-top:1px solid var(--rule); padding:12px 0 0; }
   .ap summary { font:700 15px var(--sans); color:var(--navy); cursor:pointer; min-height:32px; }
@@ -134,6 +136,7 @@
     <p class="src" id="src"></p>
     <div class="vids" id="vids" hidden></div>
   </section>
+  <button class="again" id="again" type="button" hidden></button>
 
   <details>
     <summary id="azsum">All metros, A–Z</summary>
@@ -313,18 +316,20 @@
   var cur = null, popTimer = null, barClosed = false;
   var store = function (k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
   if (store("ap-joined")) SUBSCRIBER = true;
-  function openPop() {
-    if (SUBSCRIBER) return;
+  function openPop(asked) {   // asked: the reader tapped a sign-up button, so open it even on a device that already signed up
+    if (SUBSCRIBER && asked !== true) return;
     clearTimeout(popTimer);
     ask($("popin"), cur, "poph"); $("pop").hidden = false; store("ap-pop", "1");
     hideBar();
   }
   function closePop() { $("pop").hidden = true; $("popin").innerHTML = ""; if (!barClosed) showBar(); }
-  function hideBar() { $("bar").classList.remove("show"); document.body.classList.remove("ap-bar"); }
+  // Whenever the bar is gone (signed up here before, came from our email, or closed it), a plain button stays on the page.
+  function again() { $("again").textContent = SUBSCRIBER ? "Sign up with another email" : "Get the ZIP codes free"; $("again").hidden = $("bar").classList.contains("show"); }
+  function hideBar() { $("bar").classList.remove("show"); document.body.classList.remove("ap-bar"); again(); }
   function showBar() {
-    if (SUBSCRIBER || barClosed) return;
+    if (SUBSCRIBER || barClosed) { again(); return; }
     $("bart").textContent = cur ? "See " + cur.n.split(",")[0] + "'s ZIP codes, ranked" : "See your metro's ZIP codes, ranked";
-    $("bar").classList.add("show"); document.body.classList.add("ap-bar");
+    $("bar").classList.add("show"); document.body.classList.add("ap-bar"); again();
     startNudge();
   }
   var nudges = 0, nudgeTimer = null;
@@ -340,7 +345,7 @@
     if (SUBSCRIBER) return;
     showBar();
     clearTimeout(popTimer);
-    if (!store("ap-pop")) popTimer = setTimeout(openPop, 8000);
+    if (!store("ap-pop")) popTimer = setTimeout(function () { openPop(); }, 8000);
   }
   // Success: close the form, drop the bar for good on this device, confirm at the top, and put the answer back in view.
   function joined() {
@@ -351,7 +356,8 @@
     if (!c.hidden) { window.scrollTo({ top: c.getBoundingClientRect().top + window.pageYOffset - 10, behavior: "smooth" }); c.setAttribute("tabindex", "-1"); c.focus({ preventScroll: true }); }
   }
   $("toast").addEventListener("click", function () { this.hidden = true; });
-  $("bargo").addEventListener("click", function () { nudges = 4; openPop(); });
+  $("bargo").addEventListener("click", function () { nudges = 4; openPop(true); });
+  $("again").addEventListener("click", function () { openPop(true); });
   $("barx").addEventListener("click", function () { barClosed = true; hideBar(); });
   $("popx").addEventListener("click", closePop);
   $("pop").addEventListener("click", function (e) { if (e.target === $("pop")) closePop(); });
@@ -369,6 +375,7 @@
   try { saved = localStorage.getItem("ap-metro"); } catch (e) {}
   if (start && bySlug[start]) pick(bySlug[start], true);
   else if (saved && bySlug[saved]) pick(bySlug[saved], true);
+  if (P.get("signup")) openPop(true);   // ?signup=1 opens the form straight away, on any device
   if (P.get("joined")) { joined(); var u = new URL(location.href); u.searchParams.delete("joined"); try { history.replaceState(null, "", u); } catch (e) {} }
 })();
 </script>
