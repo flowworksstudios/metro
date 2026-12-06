@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>You're in · The Asking Price</title>
+<style>
+  body { margin:0; background:#0e1626; color:#fff; font:700 17px/1.4 Helvetica, Arial, sans-serif; display:flex; align-items:center; justify-content:center; min-height:100px; text-align:center; }
+</style>
+</head>
+<body>
+<p>You're in. Check your inbox.</p>
+<script>
+// beehiiv's sign-up form sends the reader here after a successful sign-up (form setting: success redirect).
+// Inside the page's sign-up iframe: tell the page, which shows the confirmation and closes the form.
+// Opened on its own (beehiiv sent the whole tab here): go back to the lookup with the confirmation.
+(function () {
+  if (window.parent !== window) {
+    window.parent.postMessage({ type: "ap:subscribed" }, location.origin);
+  } else {
+    var m = null; try { m = localStorage.getItem("ap-metro"); } catch (e) {}
+    location.replace("/?" + (m ? "m=" + encodeURIComponent(m) + "&" : "") + "joined=1");
+  }
+})();
+</script>
+</body>
+</html>
