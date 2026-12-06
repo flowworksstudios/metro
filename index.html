@@ -142,7 +142,7 @@
 
   <div class="foot" id="foot"></div>
 </div>
-<div class="bar" id="bar" role="region" aria-label="Sign up"><span class="t" id="bart"></span><button class="go" id="bargo" type="button">Sign up free</button><button class="x" id="barx" type="button" aria-label="Close">×</button></div>
+<div class="bar" id="bar" role="region" aria-label="Sign up"><span class="t" id="bart"></span><button class="go" id="bargo" type="button">Get it free</button><button class="x" id="barx" type="button" aria-label="Close">×</button></div>
 <div class="pop" id="pop" hidden role="dialog" aria-modal="true" aria-labelledby="poph"><div class="box"><button class="x" id="popx" type="button" aria-label="Close">×</button><div id="popin"></div></div></div>
 </div>
 <script>
@@ -271,12 +271,17 @@
   // metro-lookup, utm_campaign = the metro they looked up. Nothing else about the reader is sent.
   var P = new URLSearchParams(location.search);
   var SOURCE = P.get("utm_source") || (P.get("v") ? "youtube-" + P.get("v").toLowerCase() : "metro-page");
+  // The sign-up reward: the ZIP page (zips/), linked from the welcome email. Rising metros ask about rising ZIPs.
+  function offer(m) {
+    if (!m) return "Which ZIP codes in your metro are falling fastest?";
+    return "Which " + m.n.split(",")[0] + " ZIP codes are " + (m.c1 > 0.01 ? "rising" : "falling") + " fastest?";
+  }
   function ask(el, m, hid) {
     var city = m ? m.n.split(",")[0] : "your metro";
     var tags = "?utm_source=" + encodeURIComponent(SOURCE) + "&utm_medium=metro-lookup&utm_campaign=" + encodeURIComponent(m ? m.s : "none") +
                "&referrer=" + encodeURIComponent(location.origin + location.pathname) + "&fv=" + D.formv;   // fv: bump to skip beehiiv's cached copy after a form redesign
-    el.innerHTML = "<h3" + (hid ? " id=\"" + hid + "\"" : "") + ">Get " + city + "'s new numbers every month</h3>" +
-      "<p>Plus our Sunday email: the week's cities, the real case behind each one, and the full numbers. Free.</p>" +
+    el.innerHTML = "<h3" + (hid ? " id=\"" + hid + "\"" : "") + ">" + offer(m) + "</h3>" +
+      "<p>See every ZIP code in " + (m ? "the " + city : "your") + " metro, ranked from the biggest drop to the biggest gain. Sent to your inbox right away. Free, with our Sunday email.</p>" +
       "<iframe class=\"beehiiv-embed\" data-test-id=\"beehiiv-embed\" title=\"Sign up\" frameborder=\"0\" scrolling=\"no\" src=\"" + D.form + tags +
       "\" style=\"width:100%;height:116px;margin:0;border:0;border-radius:0;background:transparent;display:block\"></iframe>" +
       "<div class=\"fine\">One email a week. Unsubscribe anytime.</div>";
@@ -299,7 +304,7 @@
     if (SUBSCRIBER || barClosed || !cur) return;
     $("bart").textContent = "";
     if (boxInView) { $("bar").classList.remove("show"); return; }
-    $("bart").textContent = "Get " + cur.n.split(",")[0] + "'s numbers every month";
+    $("bart").textContent = "See " + cur.n.split(",")[0] + "'s ZIP codes, ranked";
     $("bar").classList.add("show"); document.body.classList.add("ap-bar");
     startNudge();
   }
