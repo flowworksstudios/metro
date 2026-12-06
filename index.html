@@ -64,7 +64,16 @@
   .ap .card .ask { margin:14px -6px 0; }
   .ap .bar { position:fixed; left:0; right:0; bottom:0; z-index:50; background:var(--navy); color:#fff; padding:10px 12px calc(10px + env(safe-area-inset-bottom));
         display:flex; align-items:center; gap:10px; box-shadow:0 -4px 16px rgba(14,22,38,.25); transform:translateY(110%); transition:transform .25s; }
-  .ap .bar.show { transform:none; }
+  .ap .bar.show { transform:none; transition:transform .55s cubic-bezier(.34,1.56,.64,1); }
+  .ap .bar .go { position:relative; overflow:hidden; }
+  .ap .bar .go::after { content:""; position:absolute; top:0; bottom:0; left:-60%; width:40%; transform:skewX(-20deg);
+        background:linear-gradient(90deg, transparent, rgba(14,22,38,.18), transparent); }
+  .ap .bar.nudge .go { animation:ap-glow 1.6s ease-out; }
+  .ap .bar.nudge .go::after { animation:ap-shine 1.1s ease-in-out .15s; }
+  @keyframes ap-shine { to { left:130%; } }
+  @keyframes ap-glow { 0% { box-shadow:0 0 0 0 rgba(255,255,255,.7); transform:scale(1); } 18% { transform:scale(1.06); }
+        36% { transform:scale(1); } 100% { box-shadow:0 0 0 14px rgba(255,255,255,0); } }
+  @media (prefers-reduced-motion: reduce) { .ap .bar.show { transition:none; } .ap .bar.nudge .go, .ap .bar.nudge .go::after { animation:none; } }
   .ap .bar .t { flex:1; font:700 15px/1.3 var(--sans); }
   .ap .bar .go { min-height:44px; padding:0 16px; font:700 15px var(--sans); color:var(--navy); background:#fff; border:0; border-radius:8px; cursor:pointer; white-space:nowrap; }
   .ap .bar .x, .ap .pop .x { min-width:44px; min-height:44px; font:22px var(--sans); color:#9aa3b5; background:none; border:0; cursor:pointer; }
@@ -292,7 +301,16 @@
     if (boxInView) { $("bar").classList.remove("show"); return; }
     $("bart").textContent = "Get " + cur.n.split(",")[0] + "'s numbers every month";
     $("bar").classList.add("show"); document.body.classList.add("ap-bar");
+    startNudge();
   }
+  var nudges = 0, nudgeTimer = null;
+  function nudge() {
+    var b = $("bar");
+    if (!b.classList.contains("show") || nudges >= 4) { nudgeTimer = null; return; }
+    b.classList.remove("nudge"); void b.offsetWidth; b.classList.add("nudge"); nudges++;
+    nudgeTimer = setTimeout(nudge, 7000);
+  }
+  function startNudge() { if (!nudgeTimer && nudges < 4) nudgeTimer = setTimeout(nudge, 900); }
   function pushSignup(m) {
     cur = m;
     if (SUBSCRIBER) return;
@@ -300,7 +318,7 @@
     clearTimeout(popTimer);
     if (!store("ap-pop")) popTimer = setTimeout(openPop, 8000);
   }
-  $("bargo").addEventListener("click", openPop);
+  $("bargo").addEventListener("click", function () { nudges = 4; openPop(); });
   $("barx").addEventListener("click", function () { barClosed = true; $("bar").classList.remove("show"); document.body.classList.remove("ap-bar"); });
   $("popx").addEventListener("click", closePop);
   $("pop").addEventListener("click", function (e) { if (e.target === $("pop")) closePop(); });
