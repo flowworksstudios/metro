@@ -1,0 +1,778 @@
+{
+"akron-oh": {
+"card_city": "AKRON",
+"card_color": "#2f5d9b",
+"card_big": "Up about $9,000",
+"card_text": "in a year. A typical home is now worth $238,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"albany-ny": {
+"card_city": "ALBANY",
+"card_color": "#2f5d9b",
+"card_big": "Up about $17,000",
+"card_text": "in a year. A typical home is now worth $370,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"albuquerque-nm": {
+"card_city": "ALBUQUERQUE",
+"card_color": "#2f5d9b",
+"card_big": "Up about $5,000",
+"card_text": "in a year. A typical home is now worth $346,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"allentown-pa": {
+"card_city": "ALLENTOWN",
+"card_color": "#2f5d9b",
+"card_big": "Up about $11,000",
+"card_text": "in a year. A typical home is now worth $363,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"atlanta-ga": {
+"card_city": "ATLANTA",
+"card_color": "#b8432a",
+"card_big": "Down about $6,000",
+"card_text": "in a year. A typical home is now worth $373,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"augusta-ga": {
+"card_city": "AUGUSTA",
+"card_color": "#2f5d9b",
+"card_big": "Up about $6,000",
+"card_text": "in a year. A typical home is now worth $248,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"austin-tx": {
+"card_city": "AUSTIN",
+"card_color": "#b8432a",
+"card_big": "Down about $17,000",
+"card_text": "in a year. A typical home is now worth $409,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"bakersfield-ca": {
+"card_city": "BAKERSFIELD",
+"card_color": "#0e1626",
+"card_big": "About the same",
+"card_text": "as a year ago. A typical home is now worth $360,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"baltimore-md": {
+"card_city": "BALTIMORE",
+"card_color": "#2f5d9b",
+"card_big": "Up about $1,000",
+"card_text": "in a year. A typical home is now worth $396,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"baton-rouge-la": {
+"card_city": "BATON ROUGE",
+"card_color": "#2f5d9b",
+"card_big": "Up about $6,000",
+"card_text": "in a year. A typical home is now worth $246,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"birmingham-al": {
+"card_city": "BIRMINGHAM",
+"card_color": "#2f5d9b",
+"card_big": "Up about $6,000",
+"card_text": "in a year. A typical home is now worth $259,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"boise-city-id": {
+"card_city": "BOISE",
+"card_color": "#2f5d9b",
+"card_big": "Up about $8,000",
+"card_text": "in a year. A typical home is now worth $490,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"boston-ma": {
+"card_city": "BOSTON",
+"card_color": "#2f5d9b",
+"card_big": "Up about $13,000",
+"card_text": "in a year. A typical home is now worth $724,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"bridgeport-ct": {
+"card_city": "BRIDGEPORT",
+"card_color": "#2f5d9b",
+"card_big": "Up about $39,000",
+"card_text": "in a year. A typical home is now worth $685,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"buffalo-ny": {
+"card_city": "BUFFALO",
+"card_color": "#2f5d9b",
+"card_big": "Up about $9,000",
+"card_text": "in a year. A typical home is now worth $284,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"cape-coral-fl": {
+"card_city": "CAPE CORAL",
+"card_color": "#b8432a",
+"card_big": "Down about $10,000",
+"card_text": "in a year. A typical home is now worth $336,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"charleston-sc": {
+"card_city": "CHARLESTON",
+"card_color": "#b8432a",
+"card_big": "Down about $1,000",
+"card_text": "in a year. A typical home is now worth $432,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"charlotte-nc": {
+"card_city": "CHARLOTTE",
+"card_color": "#b8432a",
+"card_big": "Down about $4,000",
+"card_text": "in a year. A typical home is now worth $378,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"chicago-il": {
+"card_city": "CHICAGO",
+"card_color": "#2f5d9b",
+"card_big": "Up about $17,000",
+"card_text": "in a year. A typical home is now worth $356,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"cincinnati-oh": {
+"card_city": "CINCINNATI",
+"card_color": "#2f5d9b",
+"card_big": "Up about $6,000",
+"card_text": "in a year. A typical home is now worth $304,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"cleveland-oh": {
+"card_city": "CLEVELAND",
+"card_color": "#2f5d9b",
+"card_big": "Up about $9,000",
+"card_text": "in a year. A typical home is now worth $249,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"colorado-springs-co": {
+"card_city": "COLORADO SPRINGS",
+"card_color": "#b8432a",
+"card_big": "Down about $7,000",
+"card_text": "in a year. A typical home is now worth $442,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"columbia-sc": {
+"card_city": "COLUMBIA",
+"card_color": "#2f5d9b",
+"card_big": "Up about $3,000",
+"card_text": "in a year. A typical home is now worth $252,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"columbus-oh": {
+"card_city": "COLUMBUS",
+"card_color": "#2f5d9b",
+"card_big": "Up about $4,000",
+"card_text": "in a year. A typical home is now worth $326,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"dallas-tx": {
+"card_city": "DALLAS",
+"card_color": "#b8432a",
+"card_big": "Down about $7,000",
+"card_text": "in a year. A typical home is now worth $355,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"deltona-fl": {
+"card_city": "DELTONA",
+"card_color": "#2f5d9b",
+"card_big": "Up about $1,000",
+"card_text": "in a year. A typical home is now worth $330,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"denver-co": {
+"card_city": "DENVER",
+"card_color": "#b8432a",
+"card_big": "Down about $10,000",
+"card_text": "in a year. A typical home is now worth $551,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"des-moines-ia": {
+"card_city": "DES MOINES",
+"card_color": "#2f5d9b",
+"card_big": "Up about $1,000",
+"card_text": "in a year. A typical home is now worth $290,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"detroit-mi": {
+"card_city": "DETROIT",
+"card_color": "#2f5d9b",
+"card_big": "Up about $4,000",
+"card_text": "in a year. A typical home is now worth $262,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"durham-nc": {
+"card_city": "DURHAM",
+"card_color": "#b8432a",
+"card_big": "Down about $12,000",
+"card_text": "in a year. A typical home is now worth $398,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"el-paso-tx": {
+"card_city": "EL PASO",
+"card_color": "#2f5d9b",
+"card_big": "Up about $6,000",
+"card_text": "in a year. A typical home is now worth $233,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"fresno-ca": {
+"card_city": "FRESNO",
+"card_color": "#2f5d9b",
+"card_big": "Up about $3,000",
+"card_text": "in a year. A typical home is now worth $404,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"grand-rapids-mi": {
+"card_city": "GRAND RAPIDS",
+"card_color": "#2f5d9b",
+"card_big": "Up about $16,000",
+"card_text": "in a year. A typical home is now worth $352,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"greensboro-nc": {
+"card_city": "GREENSBORO",
+"card_color": "#2f5d9b",
+"card_big": "Up about $1,000",
+"card_text": "in a year. A typical home is now worth $259,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"greenville-sc": {
+"card_city": "GREENVILLE",
+"card_color": "#2f5d9b",
+"card_big": "Up about $3,000",
+"card_text": "in a year. A typical home is now worth $310,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"harrisburg-pa": {
+"card_city": "HARRISBURG",
+"card_color": "#2f5d9b",
+"card_big": "Up about $7,000",
+"card_text": "in a year. A typical home is now worth $306,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"hartford-ct": {
+"card_city": "HARTFORD",
+"card_color": "#2f5d9b",
+"card_big": "Up about $19,000",
+"card_text": "in a year. A typical home is now worth $397,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"houston-tx": {
+"card_city": "HOUSTON",
+"card_color": "#b8432a",
+"card_big": "Down about $5,000",
+"card_text": "in a year. A typical home is now worth $301,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"indianapolis-in": {
+"card_city": "INDIANAPOLIS",
+"card_color": "#2f5d9b",
+"card_big": "Up about $3,000",
+"card_text": "in a year. A typical home is now worth $290,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"jackson-ms": {
+"card_city": "JACKSON",
+"card_color": "#2f5d9b",
+"card_big": "Up about $5,000",
+"card_text": "in a year. A typical home is now worth $209,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"jacksonville-fl": {
+"card_city": "JACKSONVILLE",
+"card_color": "#2f5d9b",
+"card_big": "Up about $1,000",
+"card_text": "in a year. A typical home is now worth $349,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"kansas-city-mo": {
+"card_city": "KANSAS CITY",
+"card_color": "#2f5d9b",
+"card_big": "Up about $11,000",
+"card_text": "in a year. A typical home is now worth $323,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"knoxville-tn": {
+"card_city": "KNOXVILLE",
+"card_color": "#2f5d9b",
+"card_big": "Up about $6,000",
+"card_text": "in a year. A typical home is now worth $362,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"lakeland-fl": {
+"card_city": "LAKELAND",
+"card_color": "#b8432a",
+"card_big": "Down about $6,000",
+"card_text": "in a year. A typical home is now worth $294,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"las-vegas-nv": {
+"card_city": "LAS VEGAS",
+"card_color": "#b8432a",
+"card_big": "Down about $11,000",
+"card_text": "in a year. A typical home is now worth $419,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"little-rock-ar": {
+"card_city": "LITTLE ROCK",
+"card_color": "#2f5d9b",
+"card_big": "Up about $7,000",
+"card_text": "in a year. A typical home is now worth $228,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"los-angeles-ca": {
+"card_city": "LOS ANGELES",
+"card_color": "#2f5d9b",
+"card_big": "Up about $10,000",
+"card_text": "in a year. A typical home is now worth $949,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"louisville-ky": {
+"card_city": "LOUISVILLE",
+"card_color": "#2f5d9b",
+"card_big": "Up about $4,000",
+"card_text": "in a year. A typical home is now worth $277,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"madison-wi": {
+"card_city": "MADISON",
+"card_color": "#2f5d9b",
+"card_big": "Up about $13,000",
+"card_text": "in a year. A typical home is now worth $440,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"mcallen-tx": {
+"card_city": "MCALLEN",
+"card_color": "#b8432a",
+"card_big": "Down about $1,000",
+"card_text": "in a year. A typical home is now worth $188,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"memphis-tn": {
+"card_city": "MEMPHIS",
+"card_color": "#0e1626",
+"card_big": "About the same",
+"card_text": "as a year ago. A typical home is now worth $242,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"miami-fl": {
+"card_city": "MIAMI",
+"card_color": "#2f5d9b",
+"card_big": "Up about $4,000",
+"card_text": "in a year. A typical home is now worth $479,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"milwaukee-wi": {
+"card_city": "MILWAUKEE",
+"card_color": "#2f5d9b",
+"card_big": "Up about $18,000",
+"card_text": "in a year. A typical home is now worth $382,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"minneapolis-mn": {
+"card_city": "MINNEAPOLIS",
+"card_color": "#2f5d9b",
+"card_big": "Up about $6,000",
+"card_text": "in a year. A typical home is now worth $383,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"nashville-tn": {
+"card_city": "NASHVILLE",
+"card_color": "#b8432a",
+"card_big": "Down about $3,000",
+"card_text": "in a year. A typical home is now worth $447,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"new-haven-ct": {
+"card_city": "NEW HAVEN",
+"card_color": "#2f5d9b",
+"card_big": "Up about $19,000",
+"card_text": "in a year. A typical home is now worth $403,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"new-orleans-la": {
+"card_city": "NEW ORLEANS",
+"card_color": "#2f5d9b",
+"card_big": "Up about $3,000",
+"card_text": "in a year. A typical home is now worth $255,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"new-york-ny": {
+"card_city": "NEW YORK",
+"card_color": "#2f5d9b",
+"card_big": "Up about $33,000",
+"card_text": "in a year. A typical home is now worth $730,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"north-port-fl": {
+"card_city": "NORTH PORT",
+"card_color": "#b8432a",
+"card_big": "Down about $4,000",
+"card_text": "in a year. A typical home is now worth $406,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"ogden-ut": {
+"card_city": "OGDEN",
+"card_color": "#2f5d9b",
+"card_big": "Up about $5,000",
+"card_text": "in a year. A typical home is now worth $505,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"oklahoma-city-ok": {
+"card_city": "OKLAHOMA CITY",
+"card_color": "#2f5d9b",
+"card_big": "Up about $2,000",
+"card_text": "in a year. A typical home is now worth $242,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"omaha-ne": {
+"card_city": "OMAHA",
+"card_color": "#2f5d9b",
+"card_big": "Up about $8,000",
+"card_text": "in a year. A typical home is now worth $304,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"orlando-fl": {
+"card_city": "ORLANDO",
+"card_color": "#b8432a",
+"card_big": "Down about $5,000",
+"card_text": "in a year. A typical home is now worth $381,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"oxnard-ca": {
+"card_city": "OXNARD",
+"card_color": "#2f5d9b",
+"card_big": "Up about $8,000",
+"card_text": "in a year. A typical home is now worth $870,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"palm-bay-fl": {
+"card_city": "PALM BAY",
+"card_color": "#0e1626",
+"card_big": "About the same",
+"card_text": "as a year ago. A typical home is now worth $342,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"philadelphia-pa": {
+"card_city": "PHILADELPHIA",
+"card_color": "#2f5d9b",
+"card_big": "Up about $9,000",
+"card_text": "in a year. A typical home is now worth $385,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"phoenix-az": {
+"card_city": "PHOENIX",
+"card_color": "#b8432a",
+"card_big": "Down about $5,000",
+"card_text": "in a year. A typical home is now worth $439,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"pittsburgh-pa": {
+"card_city": "PITTSBURGH",
+"card_color": "#2f5d9b",
+"card_big": "Up about $1,000",
+"card_text": "in a year. A typical home is now worth $226,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"portland-or": {
+"card_city": "PORTLAND",
+"card_color": "#b8432a",
+"card_big": "Down about $2,000",
+"card_text": "in a year. A typical home is now worth $535,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"providence-ri": {
+"card_city": "PROVIDENCE",
+"card_color": "#2f5d9b",
+"card_big": "Up about $17,000",
+"card_text": "in a year. A typical home is now worth $520,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"provo-ut": {
+"card_city": "PROVO",
+"card_color": "#2f5d9b",
+"card_big": "Up about $4,000",
+"card_text": "in a year. A typical home is now worth $533,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"raleigh-nc": {
+"card_city": "RALEIGH",
+"card_color": "#b8432a",
+"card_big": "Down about $8,000",
+"card_text": "in a year. A typical home is now worth $426,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"richmond-va": {
+"card_city": "RICHMOND",
+"card_color": "#2f5d9b",
+"card_big": "Up about $9,000",
+"card_text": "in a year. A typical home is now worth $390,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"riverside-ca": {
+"card_city": "RIVERSIDE",
+"card_color": "#2f5d9b",
+"card_big": "Up about $4,000",
+"card_text": "in a year. A typical home is now worth $580,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"rochester-ny": {
+"card_city": "ROCHESTER",
+"card_color": "#2f5d9b",
+"card_big": "Up about $13,000",
+"card_text": "in a year. A typical home is now worth $279,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"sacramento-ca": {
+"card_city": "SACRAMENTO",
+"card_color": "#2f5d9b",
+"card_big": "Up about $1,000",
+"card_text": "in a year. A typical home is now worth $571,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"salt-lake-city-ut": {
+"card_city": "SALT LAKE CITY",
+"card_color": "#2f5d9b",
+"card_big": "Up about $3,000",
+"card_text": "in a year. A typical home is now worth $554,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"san-antonio-tx": {
+"card_city": "SAN ANTONIO",
+"card_color": "#b8432a",
+"card_big": "Down about $5,000",
+"card_text": "in a year. A typical home is now worth $272,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"san-diego-ca": {
+"card_city": "SAN DIEGO",
+"card_color": "#2f5d9b",
+"card_big": "Up about $8,000",
+"card_text": "in a year. A typical home is now worth $927,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"san-francisco-ca": {
+"card_city": "SAN FRANCISCO",
+"card_color": "#2f5d9b",
+"card_big": "Up about $39,000",
+"card_text": "in a year. A typical home is now worth $1,126,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"san-jose-ca": {
+"card_city": "SAN JOSE",
+"card_color": "#b8432a",
+"card_big": "Down about $2,000",
+"card_text": "in a year. A typical home is now worth $1,529,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"seattle-wa": {
+"card_city": "SEATTLE",
+"card_color": "#b8432a",
+"card_big": "Down about $16,000",
+"card_text": "in a year. A typical home is now worth $712,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"spokane-wa": {
+"card_city": "SPOKANE",
+"card_color": "#0e1626",
+"card_big": "About the same",
+"card_text": "as a year ago. A typical home is now worth $409,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"springfield-ma": {
+"card_city": "SPRINGFIELD",
+"card_color": "#2f5d9b",
+"card_big": "Up about $12,000",
+"card_text": "in a year. A typical home is now worth $371,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"st-louis-mo": {
+"card_city": "ST. LOUIS",
+"card_color": "#2f5d9b",
+"card_big": "Up about $8,000",
+"card_text": "in a year. A typical home is now worth $272,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"stockton-ca": {
+"card_city": "STOCKTON",
+"card_color": "#b8432a",
+"card_big": "Down about $9,000",
+"card_text": "in a year. A typical home is now worth $518,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"syracuse-ny": {
+"card_city": "SYRACUSE",
+"card_color": "#2f5d9b",
+"card_big": "Up about $16,000",
+"card_text": "in a year. A typical home is now worth $267,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"tampa-fl": {
+"card_city": "TAMPA",
+"card_color": "#b8432a",
+"card_big": "Down about $2,000",
+"card_text": "in a year. A typical home is now worth $356,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"toledo-oh": {
+"card_city": "TOLEDO",
+"card_color": "#2f5d9b",
+"card_big": "Up about $6,000",
+"card_text": "in a year. A typical home is now worth $201,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"tucson-az": {
+"card_city": "TUCSON",
+"card_color": "#b8432a",
+"card_big": "Down about $6,000",
+"card_text": "in a year. A typical home is now worth $335,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"tulsa-ok": {
+"card_city": "TULSA",
+"card_color": "#2f5d9b",
+"card_big": "Up about $7,000",
+"card_text": "in a year. A typical home is now worth $251,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"urban-honolulu-hi": {
+"card_city": "HONOLULU",
+"card_color": "#2f5d9b",
+"card_big": "Up about $22,000",
+"card_text": "in a year. A typical home is now worth $860,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"virginia-beach-va": {
+"card_city": "VIRGINIA BEACH",
+"card_color": "#2f5d9b",
+"card_big": "Up about $10,000",
+"card_text": "in a year. A typical home is now worth $371,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"washington-dc": {
+"card_city": "WASHINGTON",
+"card_color": "#0e1626",
+"card_big": "About the same",
+"card_text": "as a year ago. A typical home is now worth $568,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"wichita-ks": {
+"card_city": "WICHITA",
+"card_color": "#2f5d9b",
+"card_big": "Up about $6,000",
+"card_text": "in a year. A typical home is now worth $220,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"winston-nc": {
+"card_city": "WINSTON",
+"card_color": "#2f5d9b",
+"card_big": "Up about $4,000",
+"card_text": "in a year. A typical home is now worth $276,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+},
+"worcester-ma": {
+"card_city": "WORCESTER",
+"card_color": "#2f5d9b",
+"card_big": "Up about $9,000",
+"card_text": "in a year. A typical home is now worth $473,000.",
+"card_button": "See my ZIP code →",
+"card_note": "Not your city? To change it,"
+}
+}
