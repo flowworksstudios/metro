@@ -61,6 +61,23 @@
   .ap .ask p { font:14px/1.5 var(--serif); color:#cfd5e1; margin:0 0 12px; }
   .ap .ask .fine { font:12px var(--sans); color:#9aa3b5; margin:8px 0 0; }
   .ap .ask iframe.beehiiv-embed { width:100% !important; max-width:100%; }   /* beehiiv's embed.js sets a fixed pixel width that overflows phones */
+  .ap .card .ask { margin:14px -6px 0; }
+  .ap .bar { position:fixed; left:0; right:0; bottom:0; z-index:50; background:var(--navy); color:#fff; padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+        display:flex; align-items:center; gap:10px; box-shadow:0 -4px 16px rgba(14,22,38,.25); transform:translateY(110%); transition:transform .25s; }
+  .ap .bar.show { transform:none; }
+  .ap .bar .t { flex:1; font:700 15px/1.3 var(--sans); }
+  .ap .bar .go { min-height:44px; padding:0 16px; font:700 15px var(--sans); color:var(--navy); background:#fff; border:0; border-radius:8px; cursor:pointer; white-space:nowrap; }
+  .ap .bar .x, .ap .pop .x { min-width:44px; min-height:44px; font:22px var(--sans); color:#9aa3b5; background:none; border:0; cursor:pointer; }
+  .ap .pop { position:fixed; inset:0; z-index:60; background:rgba(14,22,38,.55); display:flex; align-items:flex-end; justify-content:center; }
+  .ap .pop[hidden] { display:none; }
+  .ap .pop .box { position:relative; width:100%; max-width:480px; background:var(--navy); color:#fff; border-radius:14px 14px 0 0; padding:22px 18px calc(18px + env(safe-area-inset-bottom)); }
+  .ap .pop .x { position:absolute; top:4px; right:4px; }
+  .ap .pop h3 { font:700 22px/1.25 var(--sans); margin:0 34px 6px 0; }
+  .ap .pop p { font:15px/1.5 var(--serif); color:#cfd5e1; margin:0 0 14px; }
+  .ap .pop .fine { font:12px var(--sans); color:#9aa3b5; margin:8px 0 0; }
+  .ap .pop iframe.beehiiv-embed { width:100% !important; max-width:100%; }
+  @media (min-width:600px) { .ap .pop { align-items:center; } .ap .pop .box { border-radius:14px; } }
+  body.ap-bar .ap .wrap { padding-bottom:84px; }
   .ap details { margin:18px 0 0; border-top:1px solid var(--rule); padding:12px 0 0; }
   .ap summary { font:700 15px var(--sans); color:var(--navy); cursor:pointer; min-height:32px; }
   .ap .az { columns:2; column-gap:16px; font-size:15px; margin:8px 0 0; }
@@ -98,11 +115,10 @@
       <div class="tile"><div class="k">Rent, 1-year change</div><div class="v" id="t4"></div><div class="r" id="t4r"></div></div>
     </div>
     <p class="line" id="line"></p>
+    <section class="ask" id="ask1" hidden></section>
     <p class="src" id="src"></p>
     <div class="vids" id="vids" hidden></div>
   </section>
-
-  <section class="ask" id="ask1" hidden></section>
 
   <details>
     <summary id="azsum">All metros, A–Z</summary>
@@ -117,6 +133,8 @@
 
   <div class="foot" id="foot"></div>
 </div>
+<div class="bar" id="bar" role="region" aria-label="Sign up"><span class="t" id="bart"></span><button class="go" id="bargo" type="button">Sign up free</button><button class="x" id="barx" type="button" aria-label="Close">×</button></div>
+<div class="pop" id="pop" hidden role="dialog" aria-modal="true" aria-labelledby="poph"><div class="box"><button class="x" id="popx" type="button" aria-label="Close">×</button><div id="popin"></div></div></div>
 </div>
 <script>
 (function () {
@@ -234,6 +252,7 @@
     try { history.replaceState(null, "", url); } catch (e) {}
     document.title = m.n + " home prices · The Asking Price";
     try { localStorage.setItem("ap-metro", m.s); } catch (e) {}
+    if (typeof pushSignup === "function") pushSignup(m);
     var top = $("card").getBoundingClientRect().top + window.pageYOffset - 10;
     if (quiet) window.scrollTo(0, top); else window.scrollTo({top: top, behavior: "smooth"});
   }
@@ -243,17 +262,53 @@
   // metro-lookup, utm_campaign = the metro they looked up. Nothing else about the reader is sent.
   var P = new URLSearchParams(location.search);
   var SOURCE = P.get("utm_source") || (P.get("v") ? "youtube-" + P.get("v").toLowerCase() : "metro-page");
-  function ask(el, m) {
+  function ask(el, m, hid) {
     var city = m ? m.n.split(",")[0] : "your metro";
     var tags = "?utm_source=" + encodeURIComponent(SOURCE) + "&utm_medium=metro-lookup&utm_campaign=" + encodeURIComponent(m ? m.s : "none") +
                "&referrer=" + encodeURIComponent(location.origin + location.pathname) + "&fv=" + D.formv;   // fv: bump to skip beehiiv's cached copy after a form redesign
-    el.innerHTML = "<h3>Get " + city + "'s new numbers every month</h3>" +
+    el.innerHTML = "<h3" + (hid ? " id=\"" + hid + "\"" : "") + ">Get " + city + "'s new numbers every month</h3>" +
       "<p>Plus our Sunday email: the week's cities, the real case behind each one, and the full numbers. Free.</p>" +
       "<iframe class=\"beehiiv-embed\" data-test-id=\"beehiiv-embed\" title=\"Sign up\" frameborder=\"0\" scrolling=\"no\" src=\"" + D.form + tags +
       "\" style=\"width:100%;height:116px;margin:0;border:0;border-radius:0;background:transparent;display:block\"></iframe>" +
       "<div class=\"fine\">One email a week. Unsubscribe anytime.</div>";
   }
   ask($("ask2"), null);
+
+  // ---- push the sign-up: a bar pinned to the bottom once a metro is shown, and a pop-up once per visitor a few
+  // seconds after the answer. Readers who came from our own emails (utm_source=welcome or newsletter) are already
+  // subscribed and see neither. Closing the bar hides it for the visit; the pop-up never comes back after it was shown.
+  var SUBSCRIBER = /^(welcome|newsletter)/.test(SOURCE) || /beehiiv/.test(document.referrer);
+  var cur = null, popTimer = null, barClosed = false, boxInView = false;
+  var store = function (k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
+  function openPop() {
+    if (!cur) return;
+    ask($("popin"), cur, "poph"); $("pop").hidden = false; store("ap-pop", "1");
+    $("bar").classList.remove("show"); document.body.classList.remove("ap-bar");
+  }
+  function closePop() { $("pop").hidden = true; $("popin").innerHTML = ""; if (!barClosed) showBar(); }
+  function showBar() {
+    if (SUBSCRIBER || barClosed || !cur) return;
+    $("bart").textContent = "";
+    if (boxInView) { $("bar").classList.remove("show"); return; }
+    $("bart").textContent = "Get " + cur.n.split(",")[0] + "'s numbers every month";
+    $("bar").classList.add("show"); document.body.classList.add("ap-bar");
+  }
+  function pushSignup(m) {
+    cur = m;
+    if (SUBSCRIBER) return;
+    showBar();
+    clearTimeout(popTimer);
+    if (!store("ap-pop")) popTimer = setTimeout(openPop, 8000);
+  }
+  $("bargo").addEventListener("click", openPop);
+  $("barx").addEventListener("click", function () { barClosed = true; $("bar").classList.remove("show"); document.body.classList.remove("ap-bar"); });
+  $("popx").addEventListener("click", closePop);
+  $("pop").addEventListener("click", function (e) { if (e.target === $("pop")) closePop(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("pop").hidden) closePop(); });
+  // Hide the bar while the in-card sign-up box is on screen: no need to show both.
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
+    es.forEach(function (x) { boxInView = x.isIntersecting; if (!cur || SUBSCRIBER || barClosed || !$("pop").hidden) return; showBar(); });
+  }).observe($("ask1"));
 
   $("method").innerHTML =
     "<p><b>Typical home value</b> is the Zillow Home Value Index: the value of a mid-priced home in the metro, seasonally adjusted. <b>1-year change</b> compares " + D.asof + " with " + D.yearAgo + ".</p>" +
