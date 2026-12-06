@@ -66,6 +66,7 @@
         font:15px/1.4 var(--sans); animation:ap-toast .45s cubic-bezier(.34,1.56,.64,1); }
   .ap .toast[hidden] { display:none; }
   .ap .toast .ok { flex:none; width:34px; height:34px; border-radius:50%; background:var(--green); color:#fff; font:700 19px/34px var(--sans); text-align:center; }
+  .ap .toast a { color:inherit; font-weight:700; white-space:nowrap; display:inline-block; padding:6px 0; }
   .ap .toast b { display:block; font-size:17px; }
   @keyframes ap-toast { from { transform:translateY(-140%); opacity:0; } to { transform:none; opacity:1; } }
   @media (prefers-reduced-motion: reduce) { .ap .toast { animation:none; } }
@@ -93,8 +94,6 @@
   .ap .pop .fine { font:12px var(--sans); color:#9aa3b5; margin:8px 0 0; }
   .ap .pop iframe.beehiiv-embed { width:100% !important; max-width:100%; }
   @media (min-width:600px) { .ap .pop { align-items:center; } .ap .pop .box { border-radius:14px; } }
-  .ap .again { display:block; width:100%; min-height:48px; margin:14px 0; padding:0 12px; font:700 15px var(--sans); color:var(--navy); background:none; border:1px solid var(--navy); border-radius:8px; cursor:pointer; }
-  .ap .again[hidden] { display:none; }
   body.ap-bar .ap .wrap { padding-bottom:84px; }
   .ap details { margin:18px 0 0; border-top:1px solid var(--rule); padding:12px 0 0; }
   .ap summary { font:700 15px var(--sans); color:var(--navy); cursor:pointer; min-height:32px; }
@@ -136,7 +135,6 @@
     <p class="src" id="src"></p>
     <div class="vids" id="vids" hidden></div>
   </section>
-  <button class="again" id="again" type="button" hidden></button>
 
   <details>
     <summary id="azsum">All metros, A–Z</summary>
@@ -151,7 +149,7 @@
   <div class="foot" id="foot"></div>
 </div>
 <div class="bar" id="bar" role="region" aria-label="Sign up"><span class="t" id="bart"></span><button class="go" id="bargo" type="button">Get it free</button><button class="x" id="barx" type="button" aria-label="Close">×</button></div>
-<div class="toast" id="toast" role="status" aria-live="polite" hidden><span class="ok">✓</span><div><b>You're in.</b><span id="toastt">Your ZIP codes are on their way. Check your inbox.</span></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden><span class="ok">✓</span><div><b>You're in.</b><span>Check your inbox for your ZIP codes. Already signed up before? <a id="toasta" href="/zips/">Open them here</a></span></div></div>
 <div class="pop" id="pop" hidden role="dialog" aria-modal="true" aria-labelledby="poph"><div class="box"><button class="x" id="popx" type="button" aria-label="Close">×</button><div id="popin"></div></div></div>
 </div>
 <script>
@@ -311,9 +309,10 @@
   });
 
   // ---- the sign-up is one bar pinned to the bottom. Its button (and, once per visitor, a timer 8 s after the answer)
-  // opens the form as a sheet. Readers from our own emails, and anyone who signed up on this device, never see it.
+  // opens the form as a sheet. The bar is there on every visit, for everyone (owner, 2026-12-06); it only steps aside after
+  // a sign-up or a tap on its ×, until the next page load. SUBSCRIBER only switches off the timed pop-up.
   var SUBSCRIBER = /^(welcome|newsletter)/.test(SOURCE) || /beehiiv/.test(document.referrer);
-  var cur = null, popTimer = null, barClosed = false;
+  var cur = null, popTimer = null, barClosed = false, justJoined = false;
   var store = function (k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
   if (store("ap-joined")) SUBSCRIBER = true;
   function openPop(asked) {   // asked: the reader tapped a sign-up button, so open it even on a device that already signed up
@@ -323,13 +322,11 @@
     hideBar();
   }
   function closePop() { $("pop").hidden = true; $("popin").innerHTML = ""; if (!barClosed) showBar(); }
-  // Whenever the bar is gone (signed up here before, came from our email, or closed it), a plain button stays on the page.
-  function again() { $("again").textContent = SUBSCRIBER ? "Sign up with another email" : "Get the ZIP codes free"; $("again").hidden = $("bar").classList.contains("show"); }
-  function hideBar() { $("bar").classList.remove("show"); document.body.classList.remove("ap-bar"); again(); }
+  function hideBar() { $("bar").classList.remove("show"); document.body.classList.remove("ap-bar"); }
   function showBar() {
-    if (SUBSCRIBER || barClosed) { again(); return; }
+    if (justJoined || barClosed) return;
     $("bart").textContent = cur ? "See " + cur.n.split(",")[0] + "'s ZIP codes, ranked" : "See your metro's ZIP codes, ranked";
-    $("bar").classList.add("show"); document.body.classList.add("ap-bar"); again();
+    $("bar").classList.add("show"); document.body.classList.add("ap-bar");
     startNudge();
   }
   var nudges = 0, nudgeTimer = null;
@@ -342,22 +339,23 @@
   function startNudge() { if (!nudgeTimer && nudges < 4) nudgeTimer = setTimeout(nudge, 900); }
   function pushSignup(m) {
     cur = m;
-    if (SUBSCRIBER) return;
     showBar();
+    if (SUBSCRIBER) return;
     clearTimeout(popTimer);
     if (!store("ap-pop")) popTimer = setTimeout(function () { openPop(); }, 8000);
   }
-  // Success: close the form, drop the bar for good on this device, confirm at the top, and put the answer back in view.
+  // Success: close the form, drop the bar until the next visit, confirm at the top, and put the answer back in view.
   function joined() {
-    SUBSCRIBER = true; store("ap-joined", "1"); clearTimeout(popTimer);
+    SUBSCRIBER = justJoined = true; store("ap-joined", "1"); clearTimeout(popTimer);
     $("pop").hidden = true; $("popin").innerHTML = ""; hideBar();
-    var t = $("toast"); t.hidden = false; clearTimeout(t._h); t._h = setTimeout(function () { t.hidden = true; }, 6000);
+    // beehiiv reports a repeat address exactly like a new one but sends it no second welcome email, so the message covers both.
+    $("toasta").href = "/zips/" + (cur ? "?m=" + cur.s : "");
+    var t = $("toast"); t.hidden = false; clearTimeout(t._h); t._h = setTimeout(function () { t.hidden = true; }, 15000);
     var c = $("card");
     if (!c.hidden) { window.scrollTo({ top: c.getBoundingClientRect().top + window.pageYOffset - 10, behavior: "smooth" }); c.setAttribute("tabindex", "-1"); c.focus({ preventScroll: true }); }
   }
   $("toast").addEventListener("click", function () { this.hidden = true; });
   $("bargo").addEventListener("click", function () { nudges = 4; openPop(true); });
-  $("again").addEventListener("click", function () { openPop(true); });
   $("barx").addEventListener("click", function () { barClosed = true; hideBar(); });
   $("popx").addEventListener("click", closePop);
   $("pop").addEventListener("click", function (e) { if (e.target === $("pop")) closePop(); });
