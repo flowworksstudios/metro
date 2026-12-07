@@ -37,7 +37,6 @@
   .ap .sugg .msg { padding:12px 14px; font:14px/1.5 var(--sans); color:var(--muted); }
   .ap .card { background:#fff; border:1px solid var(--rule); border-radius:12px; padding:16px; margin:14px 0 0; }
   .ap .lab { font:700 11px var(--sans); letter-spacing:1.2px; text-transform:uppercase; color:var(--muted); margin:0 0 6px; }
-  .ap .down { color:var(--red); } .ap .up { color:var(--green); } .ap .flat { color:var(--navy); }
 
   /* the ZIP card */
   .ap .zc { border:2px solid var(--navy); animation:ap-in .35s cubic-bezier(.2,.9,.3,1.2); }
@@ -46,17 +45,8 @@
   .ap .zc h2 { font:700 22px/1.2 var(--sans); color:var(--navy); margin:0; }
   .ap .zc h2 span { display:block; font:15px var(--serif); color:var(--muted); margin-top:2px; }
   .ap .zc .x { margin-left:auto; width:36px; height:36px; border:0; border-radius:18px; background:#f6f2ea; font:20px/36px var(--sans); color:var(--navy); cursor:pointer; flex:none; }
-  .ap .zc .big { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:14px 0 2px; }
-  .ap .zc .big b { font:700 34px/1 var(--sans); color:var(--navy); }
-  .ap .zc .big .chg { font:700 18px var(--sans); }
-  .ap .zc .rk { font:14px/1.5 var(--serif); color:var(--muted); margin:0; }
-  .ap .stats { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--rule); border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin:14px 0 0; }
-  .ap .stats > div { background:#fff; padding:10px 12px; min-width:0; }
-  .ap .stats b { display:block; font:700 18px var(--sans); }
-  .ap .stats small { display:block; font:12px/1.4 var(--sans); color:var(--muted); }
   .ap .chart { margin:14px 0 0; }
   .ap .chart svg { width:100%; height:auto; display:block; overflow:visible; }
-  .ap .zc .cmp { font:14px/1.5 var(--serif); margin:10px 0 0; }
   .ap .zc .acts { display:flex; gap:8px; margin:12px 0 0; flex-wrap:wrap; }
   .ap .btn { min-height:40px; padding:0 14px; font:700 14px var(--sans); color:var(--navy); background:#fff; border:1px solid var(--navy); border-radius:20px; cursor:pointer; }
 
@@ -90,15 +80,7 @@
   .ap .legend i { flex:1; height:10px; border-radius:5px; display:block; }
   .ap .maphint { font:12px var(--sans); color:var(--muted); padding:0 14px 10px; background:#fff; margin:0; }
 
-  /* summary + table */
-  .ap .two { display:grid; grid-template-columns:1fr; gap:14px; }
-  .ap .two > div { min-width:0; }
-  @media (min-width:520px) { .ap .two { grid-template-columns:1fr 1fr; } }
-  .ap .mini { font-size:14px; padding:7px 0; border-top:1px solid var(--rule); display:flex; justify-content:space-between; gap:6px; cursor:pointer; }
-  .ap .mini:first-of-type { border-top:0; }
-  .ap .mini span { color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .ap .mini span b { color:var(--navy); }
-  .ap .line { font:16px/1.55 var(--serif); margin:12px 0 0; }
+  /* table */
   .ap table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--rule); border-radius:12px; overflow:hidden; font-size:14px; margin:12px 0 0; }
   .ap th { font:700 11px var(--sans); letter-spacing:1px; text-transform:uppercase; color:var(--muted); text-align:left; padding:10px 8px; background:#f6f2ea; }
   .ap td { padding:10px 8px; border-top:1px solid var(--rule); vertical-align:top; }
@@ -121,13 +103,36 @@
   .ap .foot a { color:var(--muted); }
   @media (min-width:600px) { .ap h1 { font-size:30px; } }
   @media (prefers-reduced-motion: reduce) { .ap .zc { animation:none; } }
+  /* up is green, down is red, everywhere. Over 1%: solid. 1% or less, or a side note: muted. */
+  .ap { --upc:#1a7a48; --dnc:#c5301c; --ups:#4c7d64; --dns:#a5604f; }
+  .ap .up { color:var(--upc); } .ap .down { color:var(--dnc); } .ap .sup { color:var(--ups); } .ap .sdown { color:var(--dns); } .ap .flat { color:var(--muted); }
+  .ap .pl { display:inline-block; font:700 14px/1 var(--sans); padding:6px 9px; border-radius:14px; white-space:nowrap; }
+  .ap .pl.up { background:var(--upc); color:#fff; } .ap .pl.down { background:var(--dnc); color:#fff; }
+  .ap .pl.sup { background:#e6f0ea; color:#3f7057; } .ap .pl.sdown { background:#f8e9e5; color:#96503f; } .ap .pl.flat { background:#eef0f3; color:var(--muted); }
+  .ap .sm { font:13px/1.35 var(--sans); color:var(--muted); }
+  .ap .num { font:700 27px/1.1 var(--sans); color:var(--navy); letter-spacing:-.5px; white-space:nowrap; }
+  .ap .num small { font-size:15px; letter-spacing:0; }
+  /* the answer in one line, then four tinted boxes */
+  .ap .say { font:700 23px/1.28 var(--sans); color:var(--navy); margin:14px 0 0; }
+  .ap .four { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:16px 0 0; }
+  .ap .four > div { border-radius:10px; padding:12px; background:#f3f4f6; min-width:0; }
+  .ap .four > .up, .ap .four > .sup { background:#e8f3ed; } .ap .four > .down, .ap .four > .sdown { background:#fbebe7; }
+  .ap .four .k { font:700 13px/1.25 var(--sans); color:var(--ink); margin:0 0 6px; }
+  .ap .four .num { font-size:24px; } .ap .four .d { font:700 15px/1.3 var(--sans); margin:4px 0 0; }
+  .ap .four .sm { font-weight:400; }
+  .ap .four .d.up { color:var(--upc); } .ap .four .d.down { color:var(--dnc); } .ap .four .d.sup { color:#3f7057; } .ap .four .d.sdown { color:#96503f; }
+  .ap .four [data-z] { cursor:pointer; }
+  .ap td { vertical-align:middle; } .ap td .pl { font-size:13px; padding:5px 7px; }
+  .ap td.nr { color:var(--muted); }
+  @media (max-width:420px) { .ap td, .ap th { padding-left:5px; padding-right:5px; } .ap td.rk { width:26px; } .ap th { letter-spacing:.4px; } }
+  @media (min-width:600px) { .ap .four .num { font-size:30px; } }
 </style>
 </head>
 <body style="margin:0">
 <div class="ap">
 <div class="wrap">
   <div class="mast"><img src="data:image/png;base64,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" alt=""><b>The Asking Price</b><a id="yt" href="#">Watch on YouTube</a></div>
-  <h1 id="h1">Every ZIP code, ranked</h1>
+  <h1 id="h1">Rent and home prices by ZIP code</h1>
   <p class="sub" id="sub"></p>
   <div class="metro"><select id="metro" aria-label="Metro"></select></div>
 
@@ -140,11 +145,7 @@
   <section class="card zc" id="zc" hidden></section>
 
   <section class="card" id="sum" hidden>
-    <div class="two">
-      <div><div class="lab down">Falling fastest</div><div id="worst"></div></div>
-      <div><div class="lab up">Holding up best</div><div id="best"></div></div>
-    </div>
-    <p class="line" id="line"></p>
+    <div id="glance"></div>
   </section>
 
   <div class="ctl" id="ctl" hidden>
@@ -165,7 +166,7 @@
   </section>
 
   <table id="tbl" hidden>
-    <thead><tr><th>#</th><th>ZIP</th><th class="n">Typical value</th><th class="n" id="mh">1 year</th></tr></thead>
+    <thead><tr><th>#</th><th>ZIP</th><th class="n">Home</th><th class="n">Rent</th><th class="n" id="mh">1 year</th></tr></thead>
     <tbody id="rows"></tbody>
   </table>
   <div class="none" id="none" hidden></div>
@@ -187,18 +188,17 @@
   var usd = function (v) { return "$" + Math.round(v).toLocaleString("en-US"); };
   var kusd = function (v) { return v >= 1000 ? "$" + (v / 1000).toFixed(v >= 10000 ? 1 : 2).replace(/\.?0+$/, "") + "M" : "$" + v + "k"; };
   var pct = function (v, d) { var s = Math.abs(v * 100).toFixed(d == null ? 1 : d); return (v > 0 && s != 0 ? "+" : v < 0 && s != 0 ? "−" : "") + s + "%"; };
-  var cls = function (v) { return v * 100 < -1 ? "down" : v * 100 > 1 ? "up" : "flat"; };   // same band as the metro page
   var store = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
   var read = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
-  var ordinal = function (n) { var s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
 
   // Row: [zip, town, value, 1y, from peak, peak month, 5y, since 2019, rent, rent 1y, history ($k every 6 months)]
   var M = [
     { k: "c1", i: 3, label: "1 year", head: "1 year", desc: "change in the past year" },
+    { k: "r", i: 8, label: "Rent", head: "Rent, 1 yr", desc: "typical rent" },
+    { k: "v", i: 2, label: "Home price", head: "1 year", desc: "typical home value" },
     { k: "c5", i: 6, label: "5 years", head: "5 years", desc: "change in 5 years" },
     { k: "c19", i: 7, label: "Since 2019", head: "Since 2019", desc: "change since " + D.y19 + ", before COVID" },
-    { k: "pk", i: 4, label: "From peak", head: "From peak", desc: "distance below its highest value" },
-    { k: "v", i: 2, label: "Price", head: "1 year", desc: "typical home value" }
+    { k: "pk", i: 4, label: "From peak", head: "From peak", desc: "distance below its highest value" }
   ];
   var PRICES = [[0, "Any price"], [300000, "Under $300k"], [400000, "Under $400k"], [500000, "Under $500k"], [750000, "Under $750k"], [1000000, "Under $1M"]];
 
@@ -210,7 +210,7 @@
   });
   $("yt").href = D.channel;
 
-  var P = new URLSearchParams(location.search), cur = null, data = null, Z = [], byZip = {}, rankC1 = {};
+  var P = new URLSearchParams(location.search), cur = null, data = null, Z = [], byZip = {};
   var view = M[0], dirAsc = true, maxPrice = 0, list = [], shown = 0, STEP = 50, sel = null, pendingZip = null;
 
   function city(m) { return m.n.split(",")[0]; }
@@ -224,17 +224,15 @@
   }
 
   function show(m, d) {
-    cur = m; data = d; Z = d.z; byZip = {}; rankC1 = {}; sel = null;
-    Z.forEach(function (z, i) { byZip[z[0]] = z; rankC1[z[0]] = i; });
+    cur = m; data = d; Z = d.z; byZip = {}; sel = null;
+    Z.forEach(function (z) { byZip[z[0]] = z; });
     var c = city(m), n = Z.length;
     $("h1").textContent = c + "'s " + n + " ZIP codes";
-    $("sub").textContent = "Home values in every ZIP code in the " + d.full.replace(/-/g, "–") + " metro. Zillow data through " + D.asof + ".";
+    var nr = Z.filter(function (z) { return z[8]; }).length;
+    $("h1").textContent = c + " rent and home prices by ZIP code";
+    $("sub").textContent = n + " ZIP codes, " + (nr === n ? "all" : nr) + " with rent. Zillow, " + D.asof + ".";
     $("find").value = ""; $("sugg").hidden = true; $("zc").hidden = true;
-    var down = Z.filter(function (z) { return z[3] < -0.01; }).length, up = Z.filter(function (z) { return z[3] > 0.01; }).length;
-    $("worst").innerHTML = Z.slice(0, 3).map(mini).join("");
-    $("best").innerHTML = Z.slice(-3).reverse().map(mini).join("");
-    $("line").textContent = down + " of " + n + " ZIP codes are down more than 1% from a year ago, " + up + " are up more than 1%, and the rest are about flat. " +
-      "The " + c + " metro as a whole is " + pct(d.c1).replace("+", "up ").replace("−", "down ") + " (" + d.st.toLowerCase() + ").";
+    $("glance").innerHTML = glance();
     $("note").textContent = (d.dropped.length ? d.dropped.length + " ZIP code" + (d.dropped.length > 1 ? "s" : "") + " with gaps in Zillow's data over the past year " +
       (d.dropped.length > 1 ? "are" : "is") + " left out (grey on the map). " : "") + "Small ZIP codes can swing more from month to month than the metro as a whole.";
     ["searchwrap", "ctl", "map", "sum", "tbl"].forEach(function (id) { $(id).hidden = false; });
@@ -249,14 +247,33 @@
   }
 
   // ---------- the ZIP card ----------
-  function rankLine(z) {
-    var n = Z.length, i = rankC1[z[0]];
-    if (Math.abs(z[3]) * 100 <= 1) return "About flat over the past year. " + ordinal(i + 1) + " of " + n + " " + city(cur) + " ZIP codes, from the biggest drop.";
-    return z[3] < 0 ? ordinal(i + 1) + "-biggest drop of " + n + " " + city(cur) + " ZIP codes over the past year."
-                    : ordinal(n - i) + "-biggest gain of " + n + " " + city(cur) + " ZIP codes over the past year.";
+  // up = green, down = red; over 1% solid, 1% or less muted
+  function tone(v) { var r = Math.round(v * 1000); return v == null || r === 0 ? "flat" : Math.abs(v) > 0.01 ? (v > 0 ? "up" : "down") : (v > 0 ? "sup" : "sdown"); }
+  function arrow(v, txt) { return v == null ? "No data" : tone(v) === "flat" ? "No change" : (v > 0 ? "▲ " : "▼ ") + (txt || (Math.abs(v * 100) >= 10 ? Math.abs(v * 100).toFixed(0) : Math.abs(v * 100).toFixed(1)) + "%"); }
+  function pill(v, txt, after) { return "<span class=\"pl " + tone(v) + "\">" + arrow(v, txt) + (after && tone(v) !== "flat" ? after : "") + "</span>"; }
+  function word(v) { var c = v * 100; return c <= -3 ? "falling fast" : c < -1 ? "falling" : c <= 1 ? "about flat" : c < 3 ? "rising" : "rising fast"; }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function tint(num, v) { return /^[▲▼]/.test(num) ? "<span class=\"" + tone(v) + "\">" + num + "</span>" : num; }
+  function box(k, num, v, d, note) { return "<div class=\"" + (v == null ? "" : tone(v)) + "\"><div class=\"k\">" + k + "</div><div class=\"num\">" + tint(num, v) + "</div>" + (d ? "<div class=\"d " + tone(v) + "\">" + d + "</div>" : "") + (note ? "<div class=\"sm\">" + note + "</div>" : "") + "</div>"; }
+  // ---- one ZIP code ----
+  function zipCard(z) {
+    var top = z[4] > -0.005, home = usd(z[2]), rent = z[8] ? usd(z[8]) + "<small>/mo</small>" : "No data", c = esc(city(cur)), h;
+    var since = "since " + D.y19.split(" ")[0] + " 2019";
+    h = "<p class=\"say\">Home prices are <span class=\"" + (Math.abs(z[3]) > 0.01 ? tone(z[3]) : "") + "\">" + word(z[3]) + "</span>." +
+        (z[9] == null ? "" : " Rent is " + (tone(z[9]) === "flat" ? "unchanged." : "<span class=\"" + tone(z[9]) + "\">" + (z[9] > 0 ? "up " : "down ") + Math.abs(z[9] * 100).toFixed(1) + "%</span>.")) + "</p><div class=\"four\">" +
+      box("Typical home", home, z[3], arrow(z[3]) + " in 1 year") + box("Typical rent", rent, z[9], z[9] == null ? "" : arrow(z[9]) + " in 1 year", z[8] ? "" : "Not published here") +
+      box("From peak price", top ? "At its high" : arrow(z[4]), top ? 0.02 : z[4], "", top ? "Highest since 2000" : "Peak: " + z[5]) +
+      (z[7] == null ? "" : box("Home price", arrow(z[7]), z[7], "", cap(since))) + "</div>";
+    return "<div class=\"top\"><h2>" + z[0] + "<span>" + (z[1] === city(cur) ? esc(cur.n) : esc(z[1]) + ", in the " + c + " metro") + "</span></h2><button class=\"x\" id=\"zx\" type=\"button\" aria-label=\"Close\">×</button></div>" +
+      h + "<div class=\"chart\">" + chart(z) + "</div><div class=\"acts\"><button class=\"btn\" id=\"zmap\" type=\"button\">Show on map</button></div>";
   }
-  function stat(v, label, sub) {
-    return "<div><b class=\"" + (v == null ? "flat" : cls(v)) + "\">" + (v == null ? "–" : pct(v)) + "</b><small>" + label + (sub ? "<br>" + sub : "") + "</small></div>";
+  // ---- the whole metro at a glance ----
+  function glance() {
+    var R = Z.filter(function (z) { return z[8]; }).sort(function (a, b) { return a[8] - b[8]; }), P0 = Z.slice().sort(function (a, b) { return a[2] - b[2]; });
+    var lo = Z[0], hi = Z[Z.length - 1];
+    var t = function (k, z, num, v) { return z ? "<div data-z=\"" + z[0] + "\" class=\"" + (v == null ? "" : tone(v)) + "\"><div class=\"k\">" + k + "</div><div class=\"num\">" + tint(num, v) + "</div><div class=\"sm\"><b>" + z[0] + "</b> " + esc(z[1]) + "</div></div>" : ""; };
+    return "<div class=\"four\" style=\"margin:0\">" + t("Lowest rent", R[0], R[0] && usd(R[0][8])) + t("Lowest home price", P0[0], usd(P0[0][2])) +
+      t(lo[3] < 0 ? "Biggest price drop" : "Smallest price gain", lo, arrow(lo[3]), lo[3]) + t(hi[3] > 0 ? "Biggest price gain" : "Smallest price drop", hi, arrow(hi[3]), hi[3]) + "</div>";
   }
   function chart(z) {
     var h = z[10], pts = [];
@@ -269,7 +286,7 @@
     var d = pts.map(function (p, k) { return (k ? "L" : "M") + x(p[0]).toFixed(1) + " " + y(p[1]).toFixed(1); }).join("");
     var area = d + "L" + x(pts[pts.length - 1][0]).toFixed(1) + " " + (H - B) + "L" + x(pts[0][0]).toFixed(1) + " " + (H - B) + "Z";
     var pk = pts.reduce(function (a, b) { return b[1] >= a[1] ? b : a; }), last = pts[pts.length - 1];
-    var col = z[3] < -0.01 ? "#b8432a" : z[3] > 0.01 ? "#2f6b4f" : "#0e1626";
+    var col = z[3] < -0.01 ? "#c5301c" : z[3] > 0.01 ? "#1a7a48" : "#0e1626";
     var yrs = "";
     D.marks.forEach(function (mk, i) { if (mk.slice(5) === "01" && +mk.slice(0, 4) % 5 === 0) yrs += "<text x=\"" + x(i).toFixed(1) + "\" y=\"" + (H - 5) + "\" font-size=\"10\" fill=\"#6b7487\" text-anchor=\"middle\">" + mk.slice(0, 4) + "</text><line x1=\"" + x(i).toFixed(1) + "\" x2=\"" + x(i).toFixed(1) + "\" y1=\"" + T + "\" y2=\"" + (H - B) + "\" stroke=\"#efe9dd\"/>"; });
     var peakLbl = pk[0] !== last[0] ? "<circle cx=\"" + x(pk[0]).toFixed(1) + "\" cy=\"" + y(pk[1]).toFixed(1) + "\" r=\"3.5\" fill=\"#fff\" stroke=\"#0e1626\" stroke-width=\"1.5\"/>" +
@@ -282,19 +299,7 @@
   function openZip(zip, scroll) {
     var z = byZip[zip]; if (!z) return;
     sel = zip; store("ap-zip", zip); setUrl("z", zip);
-    var peak = z[4] <= -0.005 ? stat(z[4], "below its peak", z[5]) : "<div><b class=\"up\">At its high</b><small>highest since 2000</small></div>";
-    var rent = z[8] ? "<div><b class=\"flat\">" + usd(z[8]) + "/mo</b><small>typical rent" + (z[9] != null ? ", " + pct(z[9]) + " in a year" : "") + "</small></div>"
-                    : "<div><b class=\"flat\">–</b><small>no rent data for this ZIP</small></div>";
-    var metroCmp = z[3] - data.c1;
-    $("zc").innerHTML =
-      "<div class=\"top\"><h2>" + z[0] + "<span>" + (z[1] === city(cur) ? esc(cur.n) : esc(z[1]) + ", in the " + esc(city(cur)) + " metro") + "</span></h2><button class=\"x\" id=\"zx\" type=\"button\" aria-label=\"Close\">×</button></div>" +
-      "<div class=\"big\"><b>" + usd(z[2]) + "</b><span class=\"chg " + cls(z[3]) + "\">" + pct(z[3]) + " in 1 year</span></div>" +
-      "<p class=\"rk\">" + rankLine(z) + "</p>" +
-      "<div class=\"stats\">" + stat(z[6], "in 5 years") + stat(z[7], "since " + D.y19.split(" ")[0] + " 2019") + peak + rent + "</div>" +
-      "<div class=\"chart\">" + chart(z) + "</div>" +
-      "<p class=\"cmp\">The " + esc(city(cur)) + " metro is " + pct(data.c1) + " in a year (typical home " + usd(data.v) + "). This ZIP is " +
-        (Math.abs(metroCmp) < 0.005 ? "moving with the metro." : (metroCmp < 0 ? "doing worse than" : "doing better than") + " the metro by " + Math.abs(metroCmp * 100).toFixed(1) + " points.") + "</p>" +
-      "<div class=\"acts\"><button class=\"btn\" id=\"zmap\" type=\"button\">Show on map</button></div>";
+    $("zc").innerHTML = zipCard(z);
     $("zc").hidden = false;
     $("zx").onclick = closeZip;
     $("zmap").onclick = function () { zoomTo(zip); $("map").scrollIntoView({ behavior: "smooth", block: "center" }); };
@@ -316,7 +321,7 @@
     }
     hits = Z.filter(function (z) { return z[0].indexOf(t) === 0 || z[1].toLowerCase().indexOf(t) >= 0; }).sort(function (a, b) { return a[0] < b[0] ? -1 : 1; }).slice(0, 8); hi = 0;
     if (hits.length) {
-      box.innerHTML = hits.map(function (z, i) { return "<button type=\"button\" data-z=\"" + z[0] + "\"" + (i ? "" : " class=\"on\"") + "><span><b>" + z[0] + "</b> " + esc(z[1]) + "</span><span class=\"chg " + cls(z[3]) + "\">" + pct(z[3]) + "</span></button>"; }).join("");
+      box.innerHTML = hits.map(function (z, i) { return "<button type=\"button\" data-z=\"" + z[0] + "\"" + (i ? "" : " class=\"on\"") + "><span><b>" + z[0] + "</b> " + esc(z[1]) + "</span><span class=\"chg " + tone(z[3]) + "\">" + pct(z[3]) + "</span></button>"; }).join("");
     } else if (/^\d{5}$/.test(t) && zipMetro[t] && zipMetro[t] !== cur.s) {
       box.innerHTML = "<button type=\"button\" data-m=\"" + zipMetro[t] + "\" data-z=\"" + t + "\" class=\"on\"><span><b>" + t + "</b> is in the " + esc(bySlug[zipMetro[t]].n) + " metro</span><span>Open →</span></button>";
     } else {
@@ -351,7 +356,7 @@
   function val(z) { return z[view.i]; }
   function refresh() {
     M.forEach(function (m) { m.btn.classList.toggle("on", m === view); m.btn.setAttribute("aria-selected", m === view); });
-    $("dir").textContent = (view.k === "v" ? (dirAsc ? "Cheapest first" : "Most expensive first") : view.k === "pk" ? (dirAsc ? "Furthest below peak first" : "Closest to peak first") : (dirAsc ? "Biggest drop first" : "Biggest gain first")) + "  ⇅";
+    $("dir").textContent = (view.k === "r" ? (dirAsc ? "Lowest rent first" : "Highest rent first") : view.k === "v" ? (dirAsc ? "Cheapest first" : "Most expensive first") : view.k === "pk" ? (dirAsc ? "Furthest below peak first" : "Closest to peak first") : (dirAsc ? "Biggest drop first" : "Biggest gain first")) + "  ⇅";
     $("mh").textContent = view.head;
     list = Z.filter(function (z) { return (!maxPrice || z[2] < maxPrice) && val(z) != null; })
             .sort(function (a, b) { return dirAsc ? val(a) - val(b) : val(b) - val(a); });
@@ -361,18 +366,16 @@
     paint();
   }
   function cell(z) {
-    var v = val(z);
-    if (view.k === "v") return "<span class=\"chg " + cls(z[3]) + "\">" + pct(z[3]) + "</span><small>1 year</small>";
-    if (view.k === "pk") return z[4] <= -0.005 ? "<span class=\"chg down\">" + pct(v) + "</span><small>" + z[5] + "</small>" : "<span class=\"chg up\">At its high</span>";
-    return "<span class=\"chg " + cls(v) + "\">" + pct(v) + "</span>" + (view.k !== "c1" ? "<small>1 yr " + pct(z[3]) + "</small>" : "");
+    if (view.k === "pk" && z[4] > -0.005) return "<b class=\"up\">At its high</b>";
+    var v = view.k === "r" ? z[9] : view.k === "v" ? z[3] : val(z);
+    return v == null ? "<span class=\"flat\">–</span>" : pill(v);
   }
   function row(z, i) {
     var tr = document.createElement("tr"); tr.dataset.z = z[0]; if (z[0] === sel) tr.className = "sel";
     tr.innerHTML = "<td class=\"rk\">" + (i + 1) + "</td><td class=\"z\"><b>" + z[0] + "</b><span>" + esc(z[1]) + "</span></td>" +
-      "<td class=\"n\">" + usd(z[2]) + (z[8] ? "<small>rent " + usd(z[8]) + "</small>" : "") + "</td><td class=\"n\">" + cell(z) + "</td>";
+      "<td class=\"n\">" + usd(z[2]) + "</td><td class=\"n" + (z[8] ? "\">" + usd(z[8]) : " nr\">No data") + "</td><td class=\"n\">" + cell(z) + "</td>";
     return tr;
   }
-  function mini(z) { return "<div class=\"mini\" data-z=\"" + z[0] + "\"><span><b>" + z[0] + "</b> " + esc(z[1]) + "</span><b class=\"" + cls(z[3]) + "\">" + pct(z[3]) + "</b></div>"; }
   function more() {
     var tb = $("rows"), end = Math.min(list.length, shown + STEP);
     for (var i = shown; i < end; i++) tb.appendChild(row(list[i], i));
@@ -382,7 +385,7 @@
   }
   $("more").addEventListener("click", more);
   $("rows").addEventListener("click", function (e) { var tr = e.target.closest("tr"); if (tr) openZip(tr.dataset.z, true); });
-  $("sum").addEventListener("click", function (e) { var r = e.target.closest(".mini"); if (r) openZip(r.dataset.z, true); });
+  $("sum").addEventListener("click", function (e) { var r = e.target.closest("[data-z]"); if (r) openZip(r.dataset.z, true); });
   function markSel() {
     Array.prototype.forEach.call($("rows").children, function (tr) { tr.classList.toggle("sel", tr.dataset.z === sel); });
     Array.prototype.forEach.call($("svg").querySelectorAll("path"), function (p) { p.classList.toggle("sel", p.dataset.z === sel); });
@@ -406,15 +409,15 @@
     labels();
   }
   function mix(a, b, t) { return "rgb(" + [0, 1, 2].map(function (k) { return Math.round(a[k] + (b[k] - a[k]) * t); }).join(",") + ")"; }
-  var RED = [184, 67, 42], GRN = [47, 107, 79], MID = [236, 230, 218], LT = [222, 228, 238], NAVY = [14, 22, 38];
+  var RED = [197, 48, 28], GRN = [26, 122, 72], MID = [236, 230, 218], LT = [222, 228, 238], NAVY = [14, 22, 38];
   function scale() {
     var vals = Z.map(val).filter(function (v) { return v != null; }).map(Math.abs).sort(function (a, b) { return a - b; });
-    if (view.k === "v") { var s = Z.map(val).sort(function (a, b) { return a - b; }); return { lo: s[Math.floor(s.length * 0.05)], hi: s[Math.floor(s.length * 0.95)] }; }
+    if (view.k === "v" || view.k === "r") { var s = Z.map(val).filter(function (v) { return v != null; }).sort(function (a, b) { return a - b; }); return { lo: s[Math.floor(s.length * 0.05)], hi: s[Math.floor(s.length * 0.95)] }; }
     return { m: Math.max(0.01, vals[Math.floor(vals.length * 0.9)] || 0.01) };
   }
   function color(v, sc) {
     if (v == null) return "#d9d4ca";
-    if (view.k === "v") return mix(LT, NAVY, Math.max(0, Math.min(1, (v - sc.lo) / (sc.hi - sc.lo || 1))));
+    if (view.k === "v" || view.k === "r") return mix(LT, NAVY, Math.max(0, Math.min(1, (v - sc.lo) / (sc.hi - sc.lo || 1))));
     var t = Math.max(-1, Math.min(1, v / sc.m));
     return t < 0 ? mix(MID, RED, -t) : mix(MID, GRN, t);
   }
@@ -428,7 +431,8 @@
     });
     markSel();
     var lg = $("legend");
-    if (view.k === "v") lg.innerHTML = "<span>" + kusd(Math.round(sc.lo / 1000)) + "</span><i style=\"background:linear-gradient(90deg," + mix(LT, NAVY, 0) + "," + mix(LT, NAVY, 1) + ")\"></i><span>" + kusd(Math.round(sc.hi / 1000)) + "+</span>";
+    var lvl = view.k === "r" ? usd : function (v) { return kusd(Math.round(v / 1000)); };
+    if (view.k === "v" || view.k === "r") lg.innerHTML = "<span>" + lvl(sc.lo) + "</span><i style=\"background:linear-gradient(90deg," + mix(LT, NAVY, 0) + "," + mix(LT, NAVY, 1) + ")\"></i><span>" + lvl(sc.hi) + "+</span>";
     else lg.innerHTML = "<span class=\"down\">" + pct(-sc.m, 0) + "</span><i style=\"background:linear-gradient(90deg," + mix(MID, RED, 1) + "," + mix(MID, MID, 0) + "," + mix(MID, GRN, 1) + ")\"></i><span class=\"up\">" + pct(sc.m, 0) + "</span>";
     lg.insertAdjacentHTML("afterbegin", "<span style=\"color:#1b2233;font-weight:700\">" + view.label + "</span>");
   }
@@ -521,8 +525,8 @@
     tip(tipText(z));
   }
   function tip(h, live) { $("tip").innerHTML = h; $("tip").hidden = false; $("tip").classList.toggle("live", !!live); }
-  function tipText(z) { return "<b>" + z[0] + "</b> " + esc(z[1]) + "<br>" + usd(z[2]) + " · <span class=\"" + cls(z[3]) + "\">" + pct(z[3]) + " 1 yr</span>" +
-    (view.k !== "c1" && view.k !== "v" ? "<br>" + view.label + ": " + (view.k === "pk" && z[4] > -0.005 ? "at its high" : pct(val(z))) : ""); }
+  function tipText(z) { return "<b>" + z[0] + "</b> " + esc(z[1]) + "<br>" + usd(z[2]) + " · <span class=\"" + tone(z[3]) + "\">" + pct(z[3]) + " 1 yr</span><br>" + (z[8] ? "Rent " + usd(z[8]) + "/mo" : "No rent data") +
+    (view.k !== "c1" && view.k !== "v" && view.k !== "r" ? "<br>" + view.label + ": " + (view.k === "pk" && z[4] > -0.005 ? "at its high" : pct(val(z))) : ""); }
   // A tap on the map shows the ZIP right there; "See details" opens the full card.
   function mapPick(zip) {
     var z = byZip[zip];
@@ -539,7 +543,7 @@
     "<b>1 year</b> compares " + D.asof + " with " + D.yearAgo + "; <b>5 years</b> compares it with " + D.y5 + "; <b>since 2019</b> with " + D.y19 + ". " +
     "<b>From peak</b> is how far today's value is under its highest month since 2000, where Zillow's data starts.</p>" +
     "<p><b>Rent</b> is Zillow's Observed Rent Index for the ZIP code (" + D.rentAsof + "), where Zillow publishes one; many smaller ZIP codes don't have it.</p>" +
-    "<p>The map uses the Census Bureau's 2020 ZIP code areas (ZCTAs), which follow ZIP codes closely but not exactly. Colors show the measure you pick, from the biggest drop (red) to the biggest gain (green); " +
+    "<p>The map uses the Census Bureau's 2020 ZIP code areas (ZCTAs), which follow ZIP codes closely but not exactly. Colors show the measure you pick, from the biggest drop (red) to the biggest gain (green), or from low (light) to high (dark) for rent and home price; " +
     "the ends of the scale are set so a few extreme ZIP codes don't wash out the rest. Within 1% either way counts as about flat. We include every ZIP code Zillow publishes with a full year of data and update the numbers once a month.</p>";
   $("foot").innerHTML = "Data: Zillow Research public data (zillow.com/research/data), through " + D.asof + "; ZIP outlines: U.S. Census Bureau. Information only, not financial or real-estate advice, and not an appraisal of any home.<br>" +
     "Got this from a friend? <a href=\"/\">Look up your own metro</a> · © The Asking Price · <a href=\"" + D.channel + "\">youtube.com/@askingpricetv</a>";
@@ -548,7 +552,7 @@
   if (z0 && zipMetro[z0] && (!first || !bySlug[first])) first = zipMetro[z0];
   if (first && bySlug[first]) load(first);
   else if (saved && bySlug[saved]) load(saved);
-  else { $("metro").insertAdjacentHTML("afterbegin", "<option value=\"\" selected disabled>Pick your metro</option>"); $("sub").textContent = "Type your ZIP code, or pick your metro, to see home values in every ZIP code in it."; $("searchwrap").hidden = false; }
+  else { $("metro").insertAdjacentHTML("afterbegin", "<option value=\"\" selected disabled>Pick your metro</option>"); $("sub").textContent = "Type your ZIP code, or pick your metro, to see home prices and rents by ZIP code."; $("searchwrap").hidden = false; }
 })();
 </script>
 </body>
