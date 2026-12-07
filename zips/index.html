@@ -63,7 +63,10 @@
 
   /* map */
   .ap .map { position:relative; padding:0; overflow:hidden; }
-  .ap .map svg { display:block; width:100%; height:auto; max-height:70vh; touch-action:pan-y; user-select:none; -webkit-user-select:none; background:#f3efe6; }
+  .ap .map svg { display:block; width:100%; height:auto; max-height:70vh; touch-action:pan-y; user-select:none; -webkit-user-select:none; background:#c9dfec; }
+  .ap .map path.land { fill:#ebe7de; stroke:none; cursor:default; }
+  .ap .map path.lake { fill:#c9dfec; stroke:none; cursor:default; }
+  .ap .map #cty { pointer-events:none; font-family:var(--sans); font-weight:700; fill:#0e1626; text-anchor:middle; paint-order:stroke; stroke:#fff; stroke-linejoin:round; }
   .ap .map.zoomed svg { touch-action:none; cursor:grab; }
   .ap .map path { stroke:#fff; stroke-width:.6; vector-effect:non-scaling-stroke; cursor:pointer; }
   .ap .map path.dim { opacity:.18; }
@@ -388,7 +391,7 @@
   $("sum").addEventListener("click", function (e) { var r = e.target.closest("[data-z]"); if (r) openZip(r.dataset.z, true); });
   function markSel() {
     Array.prototype.forEach.call($("rows").children, function (tr) { tr.classList.toggle("sel", tr.dataset.z === sel); });
-    Array.prototype.forEach.call($("svg").querySelectorAll("path"), function (p) { p.classList.toggle("sel", p.dataset.z === sel); });
+    Array.prototype.forEach.call($("svg").querySelectorAll("path[data-z]"), function (p) { p.classList.toggle("sel", p.dataset.z === sel); });
     var s = $("svg").querySelector("path.sel"); if (s) s.parentNode.insertBefore(s, $("lbl"));
   }
 
@@ -398,14 +401,17 @@
     var g = data.map, svg = $("svg");
     svg.innerHTML = ""; $("tip").hidden = true; FULL = { x: 0, y: 0, w: g.w, h: g.h }; VB = Object.assign({}, FULL); setVB();
     var frag = document.createDocumentFragment();
+    var ld = document.createElementNS(NS, "path"); ld.setAttribute("d", g.land); ld.setAttribute("class", "land"); frag.appendChild(ld);
+    ld = document.createElementNS(NS, "path"); ld.setAttribute("d", g.lake); ld.setAttribute("class", "lake"); frag.appendChild(ld);
     Object.keys(g.p).forEach(function (z) {
       var p = document.createElementNS(NS, "path"); p.setAttribute("d", g.p[z]); p.dataset.z = z; frag.appendChild(p);
     });
     svg.appendChild(frag);
     var lg = document.createElementNS(NS, "g"); lg.id = "lbl"; svg.appendChild(lg);
+    var cg = document.createElementNS(NS, "g"); cg.id = "cty"; svg.appendChild(cg);
     $("map").hidden = !Object.keys(g.p).length;
     BOX = {};
-    if (!$("map").hidden) Array.prototype.forEach.call(svg.querySelectorAll("path"), function (p) { var b = p.getBBox(); BOX[p.dataset.z] = b; });
+    if (!$("map").hidden) Array.prototype.forEach.call(svg.querySelectorAll("path[data-z]"), function (p) { var b = p.getBBox(); BOX[p.dataset.z] = b; });
     labels();
   }
   function mix(a, b, t) { return "rgb(" + [0, 1, 2].map(function (k) { return Math.round(a[k] + (b[k] - a[k]) * t); }).join(",") + ")"; }
@@ -424,7 +430,7 @@
   function paint() {
     if (!data) return;
     var sc = scale();
-    Array.prototype.forEach.call($("svg").querySelectorAll("path"), function (p) {
+    Array.prototype.forEach.call($("svg").querySelectorAll("path[data-z]"), function (p) {
       var z = byZip[p.dataset.z];
       p.setAttribute("fill", z ? color(val(z), sc) : "#d9d4ca");
       p.classList.toggle("dim", !!(z && maxPrice && z[2] >= maxPrice));
@@ -448,13 +454,17 @@
     var fs = VB.w / 26, out = "";
     Object.keys(BOX).forEach(function (z) {
       var b = BOX[z];
-      if (b.width < fs * 3.2 || b.height < fs * 1.4) return;
+      if (VB.w >= FULL.w * 0.4 || b.width < fs * 3.2 || b.height < fs * 1.4) return;
       var cx = b.x + b.width / 2, cy = b.y + b.height / 2;
       if (cx < VB.x || cx > VB.x + VB.w || cy < VB.y || cy > VB.y + VB.h) return;
       out += "<text x=\"" + cx.toFixed(1) + "\" y=\"" + (cy + fs * 0.35).toFixed(1) + "\">" + z + "</text>";
     });
     g.innerHTML = out;
     g.setAttribute("font-size", fs.toFixed(1));
+    // the main cities by name until the ZIP numbers take over
+    var c = $("cty"), cs = VB.w / 24;
+    c.innerHTML = VB.w < FULL.w * 0.4 ? "" : data.map.c.map(function (n) { return "<text x=\"" + n[1] + "\" y=\"" + n[2] + "\">" + esc(n[0]) + "</text>"; }).join("");
+    c.setAttribute("font-size", cs.toFixed(1)); c.setAttribute("stroke-width", (cs / 4).toFixed(1));
   }
   function clampVB() {
     VB.w = Math.min(FULL.w, Math.max(FULL.w / 40, VB.w)); VB.h = VB.w * FULL.h / FULL.w;
@@ -545,7 +555,7 @@
     "<p><b>Rent</b> is Zillow's Observed Rent Index for the ZIP code (" + D.rentAsof + "), where Zillow publishes one; many smaller ZIP codes don't have it.</p>" +
     "<p>The map uses the Census Bureau's 2020 ZIP code areas (ZCTAs), which follow ZIP codes closely but not exactly. Colors show the measure you pick, from the biggest drop (red) to the biggest gain (green), or from low (light) to high (dark) for rent and home price; " +
     "the ends of the scale are set so a few extreme ZIP codes don't wash out the rest. Within 1% either way counts as about flat. We include every ZIP code Zillow publishes with a full year of data and update the numbers once a month.</p>";
-  $("foot").innerHTML = "Data: Zillow Research public data (zillow.com/research/data), through " + D.asof + "; ZIP outlines: U.S. Census Bureau. Information only, not financial or real-estate advice, and not an appraisal of any home.<br>" +
+  $("foot").innerHTML = "Data: Zillow Research public data (zillow.com/research/data), through " + D.asof + "; map: U.S. Census Bureau and Natural Earth. Information only, not financial or real-estate advice, and not an appraisal of any home.<br>" +
     "Got this from a friend? <a href=\"/\">Look up your own metro</a> · © The Asking Price · <a href=\"" + D.channel + "\">youtube.com/@askingpricetv</a>";
 
   var first = P.get("m"), saved = read("ap-metro"), z0 = P.get("z");
