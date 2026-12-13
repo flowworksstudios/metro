@@ -266,7 +266,7 @@
     $("card").hidden = false;
     $("name").textContent = m.n;
     $("body").innerHTML = body(m); chart(m);
-    $("src").innerHTML = "Source: Zillow Research, data through " + D.asof + ". " + m.n.split(",")[0] + " and its suburbs. Not financial advice. <a href=\"#how\" id=\"howlink\">How we calculate</a>";
+    $("src").innerHTML = "Data Provided by Zillow Group, through " + D.asof + ". " + m.n.split(",")[0] + " and its suburbs. Not financial advice. <a href=\"#how\" id=\"howlink\">How we calculate</a>";
     $("howlink").addEventListener("click", function (e) { e.preventDefault(); var d = document.querySelectorAll("details")[1]; d.open = true; d.scrollIntoView({behavior: "smooth"}); });
     var v = $("vids");
     if (m.ep.length) {
@@ -398,7 +398,7 @@
     "<p><b>From peak price</b> is how far today's value is under its highest month since 2000 (where Zillow's data starts). <b>Homes for sale</b> compares Zillow's count of active listings with the same month in 2019, before the pandemic.</p>" +
     "<p><b>Typical rent</b> is the Zillow Observed Rent Index.</p>" +
     "<p>We update these numbers once a month when Zillow publishes new data." + (D.sheet ? " Want every number? <a href=\"" + D.sheet + "\">Get the full data as a spreadsheet</a>." : "") + "</p>";
-  $("foot").innerHTML = "Data: Zillow Research public data (zillow.com/research/data), through " + D.asof + ". Information only, not financial or real-estate advice, and not an appraisal of any home.<br>© The Asking Price · <a href=\"" + D.channel + "\">youtube.com/@askingpricetv</a>";
+  $("foot").innerHTML = "Data Provided by Zillow Group, through " + D.asof + ". Information only, not financial or real-estate advice, and not an appraisal of any home.<br>© The Asking Price · <a href=\"" + D.channel + "\">youtube.com/@askingpricetv</a>";
 
   var start = P.get("m"), saved = null;
   try { saved = localStorage.getItem("ap-metro"); } catch (e) {}
